@@ -1,0 +1,21 @@
+{
+  "name": "mcp-sql-agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/0.13.14/install.sh | sh && if [ -f pyproject.toml ]; then ~/.local/bin/uv sync; fi",
+  "forwardPorts": [8002, 8003, 8501, 6274],
+  "secrets": {
+    "SQL_AGENT_ANTHROPIC_API_KEY": {
+      "description": "Chave da API Anthropic deste projeto (nunca ANTHROPIC_API_KEY)"
+    },
+    "GCP_PROJECT_ID": {
+      "description": "ID do projeto GCP com o BigQuery Sandbox"
+    },
+    "GCP_SA_KEY_JSON": {
+      "description": "Conteúdo do JSON da service account (somente BigQuery Data Viewer e Job User)"
+    }
+  }
+}
