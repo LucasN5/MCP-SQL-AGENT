@@ -80,8 +80,13 @@ class Settings(BaseSettings):
     # Warehouse
     warehouse: Literal["duckdb", "bigquery"] = "duckdb"
     bigquery_dataset: str = "bigquery-public-data.thelook_ecommerce"
+    bigquery_location: str = "US"  # where the public dataset lives; jobs must run there
     table_allowlist: tuple[str, ...] = Field(default_factory=_default_table_allowlist)
     sample_dir: Path = Path("data/sample")
+    # scripts/export_sample.py keeps users with MOD(id, n) = 0 and their orders, items and
+    # events: a consistent slice of the dataset, small enough to commit.
+    sample_user_modulus: int = 50
+    export_timeout_s: float = 300.0
     max_rows: int = 100
     query_timeout_s: float = 30.0
     describe_sample_rows: int = 3
