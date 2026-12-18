@@ -88,10 +88,14 @@ class Settings(BaseSettings):
     sample_user_modulus: int = 50
     export_timeout_s: float = 300.0
     max_rows: int = 100
+    max_sql_chars: int = 20_000  # longer SQL is refused before parsing
     query_timeout_s: float = 30.0
     describe_sample_rows: int = 3
     max_bytes_per_query: int = 1 * GB
     max_bytes_per_month: int = 100 * GB  # well below the Sandbox's 1 TB
+
+    # Business glossary served by the get_business_glossary tool.
+    glossary_path: Path = Path("glossary/glossary.yaml")
 
     # Tracing (OpenTelemetry): services continue the caller's trace from the W3C
     # `traceparent` header (HTTP) or `_meta.traceparent` (MCP stdio). Spans are exported over
