@@ -7,12 +7,14 @@ dependencies = [
     "duckdb>=2.0.1",
     "fastapi>=0.168.3",
     "google-cloud-bigquery>=3.47.2",
+    "mcp>=2.3.0",
     "opentelemetry-api>=1.46.2",
     "opentelemetry-exporter-otlp-proto-http>=1.46.2",
     "opentelemetry-instrumentation-fastapi>=0.67b2",
     "opentelemetry-sdk>=1.46.2",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
     "sqlglot>=30.41.0",
 ]
 
@@ -58,4 +60,5 @@ dev = [
     "pyarrow>=26.0.1",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261217",
 ]
