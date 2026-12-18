@@ -161,7 +161,7 @@ O servidor MCP será consumido pelo Projeto 3 (sistema multiagente) como cliente
 - Tracing igual ao Projeto 1: mesmas variáveis `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` e `OTEL_EXPORTER_OTLP_TRACES_HEADERS`; sem endpoint, nada é exportado e scripts/evals usam o no-op do OpenTelemetry.
 - Propagação de trace (W3C `traceparent`): na API e no MCP via HTTP, pelo header; no MCP via stdio, pelo campo `_meta.traceparent` da chamada de tool. Toda tool abre um span filho com `sql.tool`, `sql.bytes_processed`, `sql.blocked` e `sql.cost_usd`.
 - Serviços, volumes e redes do compose levam o prefixo `sql-agent-`/`sql_agent_` (`sql-agent-mcp`, `sql-agent-api`, `sql-agent-ui`, volumes `sql_agent_*`): no compose integrado (`include:`) os três projetos dividem o mesmo espaço de nomes, e o Projeto 1 já usa `rag-`/`rag_`. Endereços entre serviços usam esses nomes (ex.: `MCP_URL=http://sql-agent-mcp:8002/mcp`).
-- Erros estruturados das tools MCP com códigos estáveis: `budget_exceeded`, `guardrail_blocked`, `query_too_expensive`, `timeout`, `warehouse_unavailable`. O Projeto 3 vai tratar cada um.
+- Erros estruturados das tools MCP com códigos estáveis: `budget_exceeded`, `guardrail_blocked`, `query_too_expensive`, `timeout`, `warehouse_unavailable`, `query_failed` (SQL válido que falhou no warehouse, ex.: coluna inexistente; o agente pode corrigir e tentar de novo) e `internal_error` (erro inesperado, sem detalhes). O Projeto 3 vai tratar cada um.
 
 ## Regras
 
