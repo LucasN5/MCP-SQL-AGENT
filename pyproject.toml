@@ -1,0 +1,49 @@
+[project]
+name = "mcp-sql-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.22.0",
+    "duckdb>=2.0.1",
+    "opentelemetry-api>=1.46.2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "opentelemetry-sdk>=1.46.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "sqlglot>=30.41.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: needs network and credentials (BigQuery); excluded from CI",
+]
+addopts = "-m 'not integration'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I", "UP", "B", "SIM",
+    "RUF",    # ruff-specific checks
+    "C4",     # idiomatic comprehensions
+    "PTH",    # pathlib instead of os.path
+    "N",      # PEP 8 naming
+    "S",      # security (bandit): hardcoded secrets, eval, requests without timeout
+    "ASYNC",  # async pitfalls (FastAPI)
+]
+# Typographic characters are legitimate in Portuguese text.
+allowed-confusables = ["–", "‘", "’"]
+
+[tool.ruff.lint.per-file-ignores]
+# assert is the pytest idiom; scripts use it for data-invariant guards.
+"tests/**" = ["S101"]
+"scripts/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
