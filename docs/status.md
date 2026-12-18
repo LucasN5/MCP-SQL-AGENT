@@ -5,8 +5,10 @@ codespace apaga a memória do Claude Code (`~/.claude`): ele é o ponto de retom
 
 ## Onde estamos
 
-Fase 0 (Fundação), itens 1 a 4 do prompt: código escrito, **ainda não testado**. O venv
-nunca foi instalado neste container (ver "Ambiente" abaixo).
+Fase 0 (Fundação), itens 1 a 4 do prompt: **concluídos e verificados** em 18/12/2026,
+após o rebuild (container Debian 13 glibc, fora do modo de recuperação). `ruff check`,
+`ruff format --check`, `mypy src tests` (15 arquivos) e `pytest` (52 testes) passam.
+DuckDB 2.0.1 instalado por wheel, sem compilar. Próximo passo: itens 5 a 8 (BigQuery).
 
 - Gasto na API Anthropic: **US$ 0,00 de US$ 1,50** (nenhuma chamada paga; não existe
   `data/cost_ledger.jsonl`).
@@ -60,15 +62,9 @@ nunca foi instalado neste container (ver "Ambiente" abaixo).
 
 ## O que falta na Fase 0
 
-1. Instalar as dependências no container glibc:
-   ```bash
-   uv add fastapi opentelemetry-instrumentation-fastapi
-   uv add --dev pytest ruff mypy httpx
-   ```
-   O `pyproject.toml` e o `uv.lock` já têm anthropic, pydantic, pydantic-settings,
-   opentelemetry (api, sdk, exporter OTLP/HTTP), sqlglot e duckdb 2.0.1.
-2. Rodar `uv run pytest`, `uv run ruff check . && uv run ruff format --check .` e
-   `uv run mypy src tests`, corrigir o que falhar e reportar o status dos itens 1 a 4.
+1. ~~Instalar as dependências~~ (feito: fastapi, opentelemetry-instrumentation-fastapi;
+   dev: pytest, ruff, mypy, httpx).
+2. ~~Rodar ruff, mypy e pytest~~ (feito: tudo verde, nada a corrigir).
 3. **Parar antes de conectar no BigQuery.** Depois: itens 5 a 8 (adaptador BigQuery com
    dry-run e `maximum_bytes_billed`, `scripts/export_sample.py` mostrando os bytes
    estimados **antes** de exportar, adaptador DuckDB com transpilação via sqlglot e o teste
