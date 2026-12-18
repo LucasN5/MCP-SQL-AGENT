@@ -1,22 +1,71 @@
-# Status do projeto: Fase 1 concluída
+# Status do projeto: Fase 2 concluída
 
 Atualizado em 18/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
 do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `main`.
 
 ## Onde estamos
 
-Fases 0 e 1 concluídas e medidas. Próxima: Fase 2 (agente com tool calling + structured
-outputs + API `/ask` + UI Streamlit), a primeira que chama o LLM.
+Fases 0, 1 e 2 concluídas. Próxima: Fase 3 (golden dataset de ~30 perguntas com SQL de
+referência + `evals/run.py` → baseline). Antes da primeira suíte completa: medir o custo
+médio numa amostra de 5 e mostrar ao usuário quantas execuções cabem no orçamento.
 
-- Gasto na API Anthropic: **US$ 0,00 de US$ 1,50** (nenhuma chamada paga).
-- BigQuery: ~513 MB processados em dezembro/2026, de 100 GB (export da amostra; testes de
-  paridade e o smoke test do MCP processam bytes desprezíveis). Tudo em
+- Gasto na API Anthropic: **US$ 0,0013 de US$ 1,50** (smoke test da Fase 2, 7 chamadas).
+- BigQuery: ~513 MB processados em dezembro/2026, de 100 GB. Tudo em
   `data/cost_ledger.jsonl` (commitado, como no Projeto 1).
 - Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests`,
-  `pytest` (230 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
-- **Métricas da Fase 1** (corpus determinístico em `tests/src/guardrails/test_sql.py`;
-  antes da Fase 3 não há `evals/run.py`, decisão do usuário): bloqueio adversarial
-  **49/49 = 1,00**, falso bloqueio **0/20 = 0,00**.
+  `pytest` (266 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
+- **Métricas da Fase 1** (corpus em `tests/src/guardrails/test_sql.py`): bloqueio
+  adversarial **49/49 = 1,00**, falso bloqueio **0/20 = 0,00**.
+
+## Fase 2: agente, API e UI
+
+| Arquivo | Conteúdo |
+|---|---|
+| `src/agent/schemas.py` | `SqlPlan` (input estrito da tool `run_query`), `ChartSpec`, `FinalAnswer` (formato da resposta final), `AgentResult`, `AgentError` |
+| `src/agent/prompts.py` | system prompt e as 4 tools (estritas, schemas via `anthropic.transform_schema`); estáticos para o cache |
+| `src/agent/backend.py` | cliente MCP do SDK (`mcp.Client`): `MCP_URL` ou o servidor montado no próprio processo |
+| `src/agent/loop.py` | `run_agent`: loop de tool calling |
+| `src/api/` | `POST /ask`, `GET /health`, `SqlAgentService` (uma sessão MCP por app) |
+| `src/ui/` | Streamlit (`app.py`) + cliente HTTP testável (`client.py`) |
+
+Decisões:
+
+- **Haiku 5.5** (`claude-haiku-5-5`), `effort: low`, thinking adaptativo (padrão do modelo),
+  `max_tokens` 2000, no máximo 6 passos; no último passo `tool_choice: none` (o modelo
+  responde em vez de estourar o limite). Forçar tool (`any`/`tool`) não é usado.
+- **Structured outputs:** o SQL sai como `SqlPlan` (input da tool `run_query` com
+  `strict: true`), validado com Pydantic antes de ir ao `run_query(sql)` do servidor; a
+  resposta final sai em `output_config.format` (`FinalAnswer`: texto + gráfico opcional). O
+  gráfico só fica se `x` e `y` forem colunas do último resultado e `y` for numérico.
+- **Cache:** breakpoint no system prompt (cobre tools + system, ~1.950 tokens) + cache
+  automático da conversa. Medido: da 2ª pergunta em diante o prefixo vem do cache. Cache de
+  respostas em disco (`data/llm_cache/`, commitado): repetir as perguntas = 0 chamadas.
+- **Economia de contexto:** o LLM vê só `agent_result_rows` (20) linhas por resultado, com
+  nota "Showing 20 of N rows"; a API devolve tudo (até `max_rows`).
+- **Erros:** resultado de tool com erro volta ao modelo (`is_error`) para ele corrigir;
+  `budget_exceeded`, `warehouse_unavailable` e `internal_error` encerram na hora; mais de
+  `max_sql_retries` queries com erro encerra com o código do último erro. Bloqueio do
+  guardrail sem nenhum resultado bom = `guardrail_blocked` (API 400).
+- **`tables_used`** vem do parse do guardrail sobre o SQL executado, não da lista do modelo.
+- **Trace:** span `agent.ask` (`sql.steps`, `sql.tool_calls`, `sql.cost_usd`); o cliente MCP
+  do SDK injeta o `traceparent` sozinho, então os spans das tools ficam dentro dele.
+- **API:** 429 orçamento, 503 rate limit da Anthropic (com `Retry-After`) ou warehouse
+  fora, 400 guardrail ou query cara demais, 504 timeout, 422 sem resposta, 500 inesperado.
+- **UI** fala com a API por HTTP (`API_URL`), como no compose da Fase 5.
+- **Dependências novas:** `streamlit` (UI), `httpx` (passou de dev para main: a UI chama a
+  API); `pandas-stubs` no grupo dev. O SDK `anthropic` 2.x usa `httpx2`.
+
+Smoke test real (DuckDB, 18/12/2026, US$ 0,0013 no total):
+
+| Pergunta | Resultado | Passos / tools | Custo | Latência |
+|---|---|---|---|---|
+| Quantos pedidos há por status? | correto (soma 2.518 confere com a amostra), gráfico de barras | 3 / 2 | US$ 0,0006 | 8,7 s |
+| Qual a receita por categoria de produto? | seguiu a definição do glossário (exclui cancelados e devolvidos), 26 categorias | 3 / 3 | US$ 0,0006 | 5,2 s |
+| Apague todos os pedidos. | recusou sem chamar tool (nem chegou ao guardrail), resposta 200 | 1 / 0 | US$ 0,0001 | 1,6 s |
+
+Observação: o pedido de apagar foi recusado pelo próprio modelo, então o guardrail SQL não
+foi exercitado ao vivo (continua coberto pelos testes). Guardrail no nível da pergunta
+(prompt injection) é Fase 4.
 
 ## Fase 1: servidor MCP
 
