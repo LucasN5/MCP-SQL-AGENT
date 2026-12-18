@@ -1,0 +1,95 @@
+# Business terms of the thelook_ecommerce warehouse and how to compute them.
+# Served by the MCP tool get_business_glossary(term). Every `sql` is BigQuery SQL that passes
+# the read-only guardrail and runs on both warehouses (checked in tests/src/test_glossary.py).
+# Matching ignores case, accents and extra spaces, and also tries the aliases.
+
+- term: receita
+  aliases: [faturamento, revenue, vendas, receita bruta]
+  definition: >-
+    Soma de order_items.sale_price dos itens vendidos, excluindo itens cancelados
+    ou devolvidos (status 'Cancelled' e 'Returned').
+  tables: [order_items]
+  sql: >-
+    SELECT SUM(sale_price) AS revenue
+    FROM order_items
+    WHERE status NOT IN ('Cancelled', 'Returned')
+
+- term: ticket médio
+  aliases: [average order value, aov, valor médio do pedido]
+  definition: >-
+    Receita dividida pelo número de pedidos distintos que geraram receita.
+  tables: [order_items]
+  sql: >-
+    SELECT SAFE_DIVIDE(SUM(sale_price), COUNT(DISTINCT order_id)) AS average_order_value
+    FROM order_items
+    WHERE status NOT IN ('Cancelled', 'Returned')
+
+- term: pedidos
+  aliases: [número de pedidos, quantidade de pedidos, orders, total de pedidos]
+  definition: >-
+    Quantidade de pedidos em orders, excluindo os cancelados.
+  tables: [orders]
+  sql: >-
+    SELECT COUNT(*) AS orders
+    FROM orders
+    WHERE status != 'Cancelled'
+
+- term: taxa de devolução
+  aliases: [return rate, devoluções]
+  definition: >-
+    Fração dos itens vendidos que foram devolvidos: itens com status 'Returned'
+    sobre todos os itens não cancelados.
+  tables: [order_items]
+  sql: >-
+    SELECT SAFE_DIVIDE(COUNTIF(status = 'Returned'), COUNT(*)) AS return_rate
+    FROM order_items
+    WHERE status != 'Cancelled'
+
+- term: margem bruta
+  aliases: [margem, lucro bruto, gross margin]
+  definition: >-
+    Receita menos o custo dos produtos vendidos (products.cost), sobre os mesmos itens
+    da receita.
+  tables: [order_items, products]
+  sql: >-
+    SELECT SUM(oi.sale_price - p.cost) AS gross_margin,
+      SAFE_DIVIDE(SUM(oi.sale_price - p.cost), SUM(oi.sale_price)) AS gross_margin_pct
+    FROM order_items AS oi
+    JOIN products AS p ON p.id = oi.product_id
+    WHERE oi.status NOT IN ('Cancelled', 'Returned')
+
+- term: cliente ativo
+  aliases: [clientes ativos, active customer, active customers]
+  definition: >-
+    Cliente com ao menos um pedido não cancelado nos 90 dias anteriores à data do
+    pedido mais recente do warehouse (a base é sintética, então a referência é o
+    último pedido, e não a data de hoje).
+  tables: [orders]
+  sql: >-
+    SELECT COUNT(DISTINCT user_id) AS active_customers
+    FROM orders
+    WHERE status != 'Cancelled'
+      AND created_at >= TIMESTAMP_SUB((SELECT MAX(created_at) FROM orders), INTERVAL 90 DAY)
+
+- term: taxa de conversão
+  aliases: [conversion rate, conversão]
+  definition: >-
+    Fração das sessões do site (events.session_id) que tiveram ao menos um evento
+    'purchase'.
+  tables: [events]
+  sql: >-
+    SELECT SAFE_DIVIDE(
+      COUNT(DISTINCT IF(event_type = 'purchase', session_id, NULL)),
+      COUNT(DISTINCT session_id)) AS conversion_rate
+    FROM events
+
+- term: novos clientes
+  aliases: [novos usuários, cadastros, new customers, signups]
+  definition: >-
+    Usuários cadastrados no período, por users.created_at. Exemplo: por mês.
+  tables: [users]
+  sql: >-
+    SELECT DATE_TRUNC(DATE(created_at), MONTH) AS month, COUNT(*) AS new_customers
+    FROM users
+    GROUP BY month
+    ORDER BY month
