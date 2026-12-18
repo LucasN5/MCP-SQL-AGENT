@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 from mcp import Client
@@ -12,19 +12,13 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 from src.config import Settings
 from src.guardrails.pii import MASK
 from src.mcp_server.server import build_server
-from src.mcp_server.tools import ToolService
+from src.mcp_server.tools import ErrorCode, ToolService
 from src.warehouse.duckdb import DuckDBWarehouse
 
 pytestmark = pytest.mark.anyio
 
 TOOLS = {"list_tables", "describe_table", "run_query", "get_business_glossary"}
-ERROR_CODES = {
-    "budget_exceeded",
-    "guardrail_blocked",
-    "query_too_expensive",
-    "timeout",
-    "warehouse_unavailable",
-}
+ERROR_CODES = set(get_args(ErrorCode))
 
 
 @pytest.fixture
@@ -104,6 +98,15 @@ async def test_glossary_hit_and_miss(server_client: Client) -> None:
 async def test_contract_error_codes_are_documented() -> None:
     from src.mcp_server.server import INSTRUCTIONS
 
+    assert {
+        "budget_exceeded",
+        "guardrail_blocked",
+        "query_too_expensive",
+        "timeout",
+        "warehouse_unavailable",
+        "query_failed",
+        "internal_error",
+    } == ERROR_CODES
     assert all(code in INSTRUCTIONS for code in ERROR_CODES)
 
 

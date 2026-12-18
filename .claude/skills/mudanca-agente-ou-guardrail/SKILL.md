@@ -24,7 +24,8 @@ Siga os passos em ordem. Se algum falhar, pare e avise o usuário; não pule eta
 
 - As tools MCP (`list_tables`, `describe_table`, `run_query`, `get_business_glossary`), seus
   campos e os códigos de erro (`budget_exceeded`, `guardrail_blocked`,
-  `query_too_expensive`, `timeout`, `warehouse_unavailable`) são consumidos pelo Projeto 3.
+  `query_too_expensive`, `timeout`, `warehouse_unavailable`, `query_failed`,
+  `internal_error`) são consumidos pelo Projeto 3.
   Não renomeie nem remova: mudança incompatível só com tool nova (`run_query_v2`).
 - O contrato do `/ask` só aceita campo opcional novo.
 
