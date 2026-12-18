@@ -1,21 +1,69 @@
-# Status do projeto: Fase 0 concluída
+# Status do projeto: Fase 1 concluída
 
 Atualizado em 18/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
-do Claude Code (`~/.claude`): ele é o ponto de retomada.
+do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `main`.
 
 ## Onde estamos
 
-Fase 0 (Fundação), itens 1 a 8: **concluída e verificada**. Próxima: Fase 1 (servidor MCP
-com as tools e o guardrail SQL read-only).
+Fases 0 e 1 concluídas e medidas. Próxima: Fase 2 (agente com tool calling + structured
+outputs + API `/ask` + UI Streamlit), a primeira que chama o LLM.
 
 - Gasto na API Anthropic: **US$ 0,00 de US$ 1,50** (nenhuma chamada paga).
-- BigQuery: 513 MB processados em dezembro/2026, de 100 GB (export da amostra; os testes de
-  paridade processam quase nada). Tudo registrado em `data/cost_ledger.jsonl` (commitado,
-  como no Projeto 1).
+- BigQuery: ~513 MB processados em dezembro/2026, de 100 GB (export da amostra; testes de
+  paridade e o smoke test do MCP processam bytes desprezíveis). Tudo em
+  `data/cost_ledger.jsonl` (commitado, como no Projeto 1).
 - Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests`,
-  `pytest` (108 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
+  `pytest` (230 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
+- **Métricas da Fase 1** (corpus determinístico em `tests/src/guardrails/test_sql.py`;
+  antes da Fase 3 não há `evals/run.py`, decisão do usuário): bloqueio adversarial
+  **49/49 = 1,00**, falso bloqueio **0/20 = 0,00**.
 
-## O que existe
+## Fase 1: servidor MCP
+
+| Arquivo | Conteúdo |
+|---|---|
+| `src/guardrails/sql.py` | `validate_sql`: guardrail read-only sobre a árvore do sqlglot (detalhes abaixo) |
+| `src/guardrails/pii.py` | máscara de PII básica: colunas PII de `users` e `events` + regex de e-mail em qualquer valor |
+| `src/glossary.py`, `glossary/glossary.yaml` | 8 termos (receita, ticket médio, pedidos, taxa de devolução, margem bruta, cliente ativo, taxa de conversão, novos clientes); busca ignora caixa, acento e espaços, e aceita aliases |
+| `src/mcp_server/tools.py` | `ToolService`: as 4 tools, mapeamento de erros para códigos estáveis, span por tool (`sql.tool`, `sql.blocked`, `sql.bytes_processed`, `sql.cost_usd`) |
+| `src/mcp_server/server.py` | registro no `MCPServer` (SDK `mcp` 2.x); toda tool devolve `CallToolResult` |
+| `src/mcp_server/__main__.py` | `uv run python -m src.mcp_server` (stdio; HTTP na Fase 5) |
+
+Decisões:
+
+- **SDK `mcp` 2.3.0:** `FastMCP` virou `mcp.server.mcpserver.MCPServer`. Tools síncronas rodam
+  em thread (o DuckDB usa um cursor por chamada). O SDK já traz um middleware OpenTelemetry
+  que continua o trace a partir de `_meta.traceparent`; o span de cada tool fica dentro dele
+  (testado).
+- **Formato das respostas:** sucesso = `structuredContent` validado contra o `outputSchema`
+  do modelo Pydantic (lista e opcional embrulhados em `{"result": ...}`, como o SDK faz) +
+  o mesmo JSON como texto. Erro = `isError: true` com `structuredContent` `{code, message}`.
+  Tools anotadas `readOnlyHint`, `idempotentHint`, `openWorldHint: false`.
+- **Códigos de erro:** os 5 do contrato mais `query_failed` (SQL válido que falhou no
+  warehouse; o agente pode corrigir) e `internal_error` (inesperado: o traceback vai para o
+  log do servidor, o cliente recebe só uma mensagem genérica). Tabela fora da allowlist em
+  `describe_table` = `guardrail_blocked`.
+- **Guardrail SQL:** um statement; raiz `exp.Query`; nenhum nó de escrita ou estado em
+  lugar nenhum da árvore (DML, DDL, `INTO`, `FOR UPDATE`, `EXPORT`, `CALL`, transação,
+  `DECLARE`/`SET`, parâmetros `@x` e `@@sistema`); funções de sistema/externas bloqueadas por
+  nome e prefixo; funções com namespace bloqueadas, menos `SAFE.`; funções de tabela
+  bloqueadas, menos `UNNEST`; só tabelas da allowlist (sem qualificador ou com o dataset
+  configurado) ou CTEs da própria query; `max_sql_chars` (20 000). Nome de tabela em
+  qualquer caixa é reescrito para o da allowlist (o BigQuery diferencia). `LIMIT` =
+  `max_rows + 1` quando ausente ou maior, para o warehouse ainda detectar `truncated`. O SQL
+  executado é regenerado da árvore validada, sem comentários.
+- **Warehouse criado sob demanda:** credencial ausente vira `warehouse_unavailable` na
+  chamada, em vez de impedir o servidor de subir.
+- **PII (lacuna conhecida, Fase 4):** coluna PII renomeada ou transformada na query
+  (`first_name AS x`) escapa da regra por coluna; só e-mails são pegos pelo valor. A Fase 4
+  traz linhagem de colunas com sqlglot e o conjunto adversarial.
+- **Dependências novas:** `mcp` (SDK oficial do servidor), `pyyaml` (ler o glossário);
+  `types-pyyaml` no grupo dev (tipos para o mypy).
+- **Smoke test real:** servidor subido via stdio como subprocesso, chamado pelo cliente do
+  SDK com `WAREHOUSE=duckdb` e `WAREHOUSE=bigquery`: tools listadas, query respondida,
+  ataque bloqueado, PII mascarada nos dois.
+
+## Fase 0: o que existe
 
 | Arquivo | Conteúdo |
 |---|---|

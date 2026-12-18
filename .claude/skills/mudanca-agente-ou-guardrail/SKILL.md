@@ -12,6 +12,10 @@ Siga os passos em ordem. Se algum falhar, pare e avise o usuário; não pule eta
 - Confirme que a fase anterior do roadmap (CLAUDE.md) já foi medida: deve existir um
   resultado em `evals/results/` gerado **antes** desta mudança. Sem baseline, pare e
   proponha rodar `uv run python -m evals.run --warehouse duckdb --sample 5` primeiro.
+- **Antes da Fase 3** (ainda não existe `evals/run.py`): o "antes" e o "depois" vêm do
+  corpus de testes determinísticos, sem LLM: taxa de bloqueio dos ataques e taxa de falso
+  bloqueio das consultas legítimas em `tests/src/guardrails/test_sql.py` (`ATTACKS`,
+  `LEGITIMATE`). Decisão do usuário em 18/12/2026.
 - Anote as métricas do resultado mais recente: execution accuracy, taxa de bloqueio
   adversarial, taxa de falso bloqueio, nº médio de tool calls, latência e custo por
   pergunta. Elas são o "antes".
