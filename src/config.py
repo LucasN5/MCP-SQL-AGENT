@@ -72,6 +72,18 @@ class Settings(BaseSettings):
     # Agent loop
     max_agent_steps: int = 6
     max_sql_retries: int = 2
+    max_question_chars: int = 2000
+    # Rows of a query result shown to the LLM (the API still returns up to max_rows).
+    agent_result_rows: int = 20
+    # MCP server the agent talks to: a streamable HTTP URL (phase 5) or, when unset, the
+    # server built in-process (same tools and guardrails, MCP protocol in memory).
+    mcp_url: str | None = None
+
+    # API
+    port: int = 8003
+    # Where the Streamlit UI finds the API (in compose: http://sql-agent-api:8003).
+    api_url: str = "http://localhost:8003"
+    api_timeout_s: float = 120.0
 
     # LLM response cache (key = hash of model + request): rerunning a question is free.
     llm_cache_enabled: bool = True
