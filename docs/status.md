@@ -1,115 +1,84 @@
-# Status do projeto: Fase 0 (em andamento)
+# Status do projeto: Fase 0 concluída
 
-Atualizado em 18/12/2026. Branch `wip/fase-0`. Este arquivo existe porque o rebuild do
-codespace apaga a memória do Claude Code (`~/.claude`): ele é o ponto de retomada.
+Atualizado em 18/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
+do Claude Code (`~/.claude`): ele é o ponto de retomada.
 
 ## Onde estamos
 
-Fase 0 (Fundação), itens 1 a 4 do prompt: **concluídos e verificados** em 18/12/2026,
-após o rebuild (container Debian 13 glibc, fora do modo de recuperação). `ruff check`,
-`ruff format --check`, `mypy src tests` (15 arquivos) e `pytest` (52 testes) passam.
-DuckDB 2.0.1 instalado por wheel, sem compilar. Próximo passo: itens 5 a 8 (BigQuery).
+Fase 0 (Fundação), itens 1 a 8: **concluída e verificada**. Próxima: Fase 1 (servidor MCP
+com as tools e o guardrail SQL read-only).
 
-- Gasto na API Anthropic: **US$ 0,00 de US$ 1,50** (nenhuma chamada paga; não existe
-  `data/cost_ledger.jsonl`).
-- BigQuery: nenhuma query executada.
+- Gasto na API Anthropic: **US$ 0,00 de US$ 1,50** (nenhuma chamada paga).
+- BigQuery: 513 MB processados em dezembro/2026, de 100 GB (export da amostra; os testes de
+  paridade processam quase nada). Tudo registrado em `data/cost_ledger.jsonl` (commitado,
+  como no Projeto 1).
+- Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests`,
+  `pytest` (108 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
 
-## O que foi criado
+## O que existe
 
 | Arquivo | Conteúdo |
 |---|---|
-| `pyproject.toml` | `[tool.ruff]` e `[tool.mypy]` iguais aos do Projeto 1; pytest com marker `integration` (BigQuery), excluído por padrão (`-m 'not integration'`) |
-| `.python-version`, `.gitignore` | copiados do Projeto 1 |
-| `.claude/settings.json`, `.claude/hooks/ruff-on-edit.sh` | copiados do Projeto 1 (ruff format + check a cada edição) |
-| `.claude/skills/mudanca-agente-ou-guardrail/SKILL.md` | skill no formato da `nova-variante-retrieval` do Projeto 1 |
-| `src/config.py` | pydantic-settings: tetos de US$ 1,50 / US$ 0,30, preço do Haiku 5.5, limites do BigQuery, warehouse, cache de respostas, tracing |
-| `src/llm_cache.py` | cache de respostas em disco (`data/llm_cache/<sha256>.json`) |
+| `src/config.py` | pydantic-settings: tetos de US$ 1,50 / US$ 0,30, preço do Haiku 5.5, limites do BigQuery, warehouse, amostra, cache de respostas, tracing |
 | `src/costs.py` | `CostTracker`, `BudgetedMessages` (com cache), registro e limites de bytes do BigQuery |
+| `src/llm_cache.py` | cache de respostas em disco (`data/llm_cache/<sha256>.json`) |
 | `src/tracing.py` | igual ao Projeto 1, mais `install_tracer_provider` para o servidor MCP |
 | `src/warehouse/base.py` | interface `Warehouse` e modelos `TableInfo`, `ColumnInfo`, `TableSchema`, `QueryResult` |
-| `tests/src/` | `conftest.py` (fixtures `settings` e `spans`), `test_costs.py`, `test_llm_cache.py`, `test_tracing.py`, `warehouse/test_base.py` |
+| `src/warehouse/catalog.py` | descrições das tabelas e tipos no nome do BigQuery, iguais nos dois adaptadores |
+| `src/warehouse/bigquery.py` | adaptador BigQuery (único lugar com o cliente): dry-run → `check_bytes` → job com `maximum_bytes_billed` e timeout → ledger |
+| `src/warehouse/duckdb.py` | adaptador DuckDB sobre `data/sample/`, transpilação BigQuery → DuckDB com sqlglot |
+| `src/warehouse/__init__.py` | `make_warehouse(settings, tracker)` (env `WAREHOUSE`, padrão `duckdb`) |
+| `scripts/export_sample.py` | exporta a amostra; mostra os bytes estimados (dry-run) antes e pede confirmação |
+| `data/sample/*.parquet` | amostra commitada (4 MB) |
+| `tests/` | espelha `src/` e `scripts/`; `conftest.py` na raiz de `tests/` |
 
 ## Decisões tomadas
 
 - **Preço do Haiku 5.5:** US$ 0,10 / 0,50 por MTok; acima de 100k tokens de prompt,
-  US$ 0,50 / 2,50; escrita de cache ×1,25, leitura ×0,1. Conferido na doc oficial em
-  18/12/2026 (platform.claude.com/docs/en/models/haiku-5-5/overview). Só o Haiku está em
-  `model_prices`: modelo maior só com aprovação.
+  US$ 0,50 / 2,50; escrita de cache ×1,25, leitura ×0,1 (doc oficial, 18/12/2026). Só o
+  Haiku está em `model_prices`: modelo maior só com aprovação.
 - **Ledger:** mesmo formato do Projeto 1. Query BigQuery = `model: "bigquery"`,
-  `cost_usd: 0`, tokens 0 e o campo extra `bytes_processed`.
-- **Limites do BigQuery:** 1 GB = 10^9 bytes (o BigQuery cobra em unidades decimais).
-  Acima de `max_bytes_per_query`, `QueryTooExpensiveError` (código MCP
-  `query_too_expensive`). Soma do mês corrente (UTC) no ledger acima de
-  `max_bytes_per_month`, `BudgetExceededError` (`budget_exceeded`).
-- **Cache de respostas:** a chave é o sha256 da requisição inteira (modelo, max_tokens,
-  system, messages, tools e demais parâmetros), então mudar o prompt invalida o cache.
-  Um acerto no cache não checa orçamento, não grava no ledger e conta em
-  `tracker.cache_hits`; por isso o CI reproduz respostas gravadas com orçamento 0. Uma
-  chamada bloqueada pelo orçamento não grava nada no cache. O diretório é commitado.
-  Desliga com `LLM_CACHE_ENABLED=false` ou `make_llm_cache(settings, enabled=False)` (flag
-  `--no-cache` nos scripts).
-- **`QueryResult.rows`** é `list[list]` (nomes das colunas uma vez só, em `columns`), para
-  economizar tokens quando o resultado vai ao LLM. O `/ask` monta `data: list[dict]` com
-  `QueryResult.records()`.
-- **Valores do warehouse:** a interface devolve JSON pronto (`to_json_value`: datas em
-  ISO, Decimal em float, NaN em null). O mascaramento de PII fica fora da interface, em
-  `src/guardrails/pii.py` (Fase 4), aplicado por quem chama.
-- **Tracing:** `fastapi` e `opentelemetry-instrumentation-fastapi` entram já na Fase 0,
-  porque `src/tracing.py` (padrão do Projeto 1) os importa. Atributos `sql.*` no lugar de
-  `rag.*`.
-- **Testes:** em `tests/src/`, espelhando `src/`, como no Projeto 1. Nenhum teste depende
-  dos valores padrão de orçamento.
+  `cost_usd: 0`, tokens 0 e o campo extra `bytes_processed`. Se um job não termina
+  (timeout, erro), registra a estimativa do dry-run (conservador).
+- **Limites do BigQuery:** 1 GB = 10^9 bytes. Acima de `max_bytes_per_query`,
+  `QueryTooExpensiveError` (`query_too_expensive`), também quando o próprio BigQuery recusa
+  por `maximum_bytes_billed`. Soma do mês (UTC) acima de `max_bytes_per_month`,
+  `BudgetExceededError` (`budget_exceeded`).
+- **Erros do BigQuery** viram erros do warehouse só com a mensagem da API (`e.message`),
+  sem encadear a exceção original: `QueryExecutionError` (SQL inválido),
+  `WarehouseUnavailableError` (credencial, permissão, indisponibilidade),
+  `QueryTimeoutError` (o job é cancelado). JSON inválido em `GCP_SA_KEY_JSON` não ecoa o
+  conteúdo.
+- **Metadados** (`list_tables`, `describe_table`) usam a API de tabelas (`get_table`,
+  `list_rows`), que não é cobrada.
+- **SQL sempre no dialeto BigQuery** com nomes simples da allowlist (`default_dataset` no
+  BigQuery). No DuckDB, sqlglot transpila, remove o qualificador do dataset e faz
+  `CAST(... AS DATE)` em `DATE_TRUNC`, `DATE_ADD` e `DATE_SUB` (no DuckDB eles devolvem
+  TIMESTAMP; diferença achada pelo teste de paridade).
+- **DuckDB isolado:** a amostra é carregada em tabelas em memória, depois
+  `enable_external_access = false` e `lock_configuration = true` (nenhuma query lê arquivo
+  ou URL, nem reativa o acesso). Um cursor por chamada (thread-safe); timeout por
+  `interrupt()`.
+- **Amostra:** usuários com `MOD(id, 50) = 0` (`SAMPLE_USER_MODULUS`) e os pedidos, itens e
+  eventos deles; eventos anônimos por sessão; inventário vendido a esses itens mais 1/50 do
+  resto; `products` e `distribution_centers` inteiras. Ordenada por id. O dataset é
+  regenerado diariamente, então a amostra é um retrato de 18/12/2026.
+- **Geografia:** `user_geom` e `distribution_center_geom` vão como WKT (texto) para a
+  amostra; o catálogo continua dizendo `GEOGRAPHY`. Funções `ST_*` não rodam no DuckDB.
+- **Teste de paridade** (`tests/src/warehouse/test_parity.py`, marcado `integration`): o
+  catálogo é idêntico; SQL só com literais (0 byte) dá valores idênticos, função a função;
+  queries sobre tabelas dão as mesmas colunas e tipos; `distribution_centers` (estática) dá
+  as mesmas linhas.
+- **Dependências novas:** `google-cloud-bigquery` (adaptador); `pyarrow` só no grupo dev,
+  porque só o `export_sample` precisa dele (`to_arrow` + Parquet), e a imagem Docker fica
+  sem ele.
+- **`QueryResult.rows`** é `list[list]`; o `/ask` monta `data: list[dict]` com `records()`.
+- **PII:** a interface devolve os dados crus (inclusive `users` e `events.ip_address`); o
+  mascaramento fica em `src/guardrails/pii.py` (Fase 4), aplicado por quem chama. Até lá,
+  nada da tabela `users` deve ir ao LLM.
 
-## O que falta na Fase 0
+## Ambiente
 
-1. ~~Instalar as dependências~~ (feito: fastapi, opentelemetry-instrumentation-fastapi;
-   dev: pytest, ruff, mypy, httpx).
-2. ~~Rodar ruff, mypy e pytest~~ (feito: tudo verde, nada a corrigir).
-3. **Parar antes de conectar no BigQuery.** Depois: itens 5 a 8 (adaptador BigQuery com
-   dry-run e `maximum_bytes_billed`, `scripts/export_sample.py` mostrando os bytes
-   estimados **antes** de exportar, adaptador DuckDB com transpilação via sqlglot e o teste
-   comparando os dois adaptadores, marcado `integration`).
-
-## Ambiente: o problema do DuckDB e a decisão
-
-O shell do codespace estava em **Alpine Linux 3.23 (musl)**, e não em
-`mcr.microsoft.com/devcontainers/python:3.12` (Debian/glibc). O DuckDB 2.0.1 só publica
-wheel manylinux (glibc); no musl, o `uv` passou a compilá-lo do código-fonte (mais de 1 h
-em 2 cores), e a compilação foi interrompida quando a sessão terminou.
-
-Opções avaliadas: (1) compilar uma vez; (2) fixar `duckdb<1.4`, a última versão com wheel
-musllinux; (3) rodar na imagem glibc que o devcontainer declara.
-**Decisão do usuário: opção 3.** Não fixar a versão do DuckDB nem compilar nada.
-
-### Diagnóstico (18/12/2026)
-
-- `/workspaces/.codespaces/.persistedshare/RECOVERY-REASON-FILE` (gravado em 17/12 às
-  18:23, dois minutos depois da criação do codespace):
-  `Error code: 1302 (UnifiedContainersErrorFatalCreatingContainer)`.
-- O `read-config.json` do container tem `"CODESPACES_RECOVERY_CONTAINER": "true"`:
-  confirmado que o codespace está em **modo de recuperação**.
-- Causa do erro 1302: **não aparece em nenhum log disponível**. O `creation.log` atual foi
-  reescrito no reinício de 18/12 (`docker start` do container de recuperação, tudo com
-  sucesso), e o `vsserverhostlog.txt` não tem linhas de erro. O log da criação original,
-  de 17/12, não foi preservado.
-- O `.devcontainer/devcontainer.json` é JSON válido (`python3 -m json.tool`), a telemetria
-  do Codespaces o registra como `isDevContainerJsonValid: true`, e ele é idêntico à cópia
-  usada na criação (`repo_devcontainer.json`). Não há indício de erro no repositório, então
-  ele **não foi alterado**.
-- Próximo passo do usuário: **Ctrl+Shift+P → Codespaces: Full Rebuild Container**. Se o
-  rebuild cair de novo em recuperação, o `creation.log` novo vai mostrar o erro real (ver
-  "Se o rebuild falhar" abaixo).
-
-### Depois do rebuild, conferir
-
-```bash
-cat /etc/os-release                       # esperado: Debian, não Alpine
-env | grep CODESPACES_RECOVERY_CONTAINER  # esperado: nada
-uv --version                              # 0.13.14, instalado pelo postCreateCommand
-```
-
-### Se o rebuild falhar
-
-Ler `/workspaces/.codespaces/.persistedshare/creation.log` logo depois (antes de qualquer
-reinício) e procurar o primeiro `error`/`failed`. Causas comuns fora do repositório: falha
-temporária ao baixar a imagem ou as features, dotfiles e cota de armazenamento.
+Codespace em Debian 13 (glibc), fora do modo de recuperação, uv 0.13.14. O problema
+anterior (Alpine/musl compilando o DuckDB) foi resolvido com o rebuild; o DuckDB 2.0.1
+instala por wheel.

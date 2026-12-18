@@ -45,6 +45,7 @@ uv run python -m src.mcp_server --http           # servidor MCP via HTTP na port
 uv run uvicorn src.api.main:app --reload --port 8003
 uv run streamlit run src/ui/app.py               # UI de demo
 uv run pytest                                    # testes (usam DuckDB, sem rede)
+uv run pytest -m integration                     # paridade BigQuery x DuckDB (rede + credenciais GCP)
 uv run ruff check . && uv run ruff format .
 uv run mypy src
 uv run python -m evals.run --warehouse duckdb    # evals (padrão: DuckDB, custo zero de warehouse)
