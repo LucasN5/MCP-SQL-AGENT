@@ -7,6 +7,7 @@ dependencies = [
     "duckdb>=2.0.1",
     "fastapi>=0.168.3",
     "google-cloud-bigquery>=3.47.2",
+    "httpx>=0.29.0",
     "mcp>=2.3.0",
     "opentelemetry-api>=1.46.2",
     "opentelemetry-exporter-otlp-proto-http>=1.46.2",
@@ -16,6 +17,7 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "pyyaml>=6.0.5",
     "sqlglot>=30.41.0",
+    "streamlit>=1.68.0",
 ]
 
 [tool.pytest.ini_options]
@@ -55,8 +57,8 @@ plugins = ["pydantic.mypy"]
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "mypy>=2.5.0",
+    "pandas-stubs>=3.1.2.261202",
     "pyarrow>=26.0.1",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
