@@ -12,7 +12,9 @@ casing and whitespace cannot hide anything. A query is accepted only if:
 - it reads only tables of the allowlist (in any case; rewritten to the allowlist's
   spelling), bare or qualified with the configured dataset, or CTEs it defines itself;
   INFORMATION_SCHEMA and other datasets are refused;
-- it uses no query parameters or system variables (@x, @@project_id).
+- it uses no query parameters or system variables (@x, @@project_id);
+- it does not use personal data in a way that could reveal it (src/guardrails/lineage.py,
+  which also says which output columns must be masked).
 
 Then a LIMIT is applied to the outer query: `max_rows + 1` when absent or larger, so the
 warehouse can still tell a truncated result apart (it returns at most `max_rows` rows and
@@ -26,6 +28,9 @@ import sqlglot
 from pydantic import BaseModel
 from sqlglot import exp
 from sqlglot.errors import SqlglotError
+
+from src.guardrails.errors import GuardrailBlockedError as GuardrailBlockedError
+from src.guardrails.lineage import personal_columns
 
 # Statements and clauses that write, change state or leave the read-only query world.
 _FORBIDDEN_NODES: tuple[type[exp.Expression], ...] = (
@@ -100,13 +105,10 @@ _BLOCKED_FUNCTIONS = frozenset(
 _BLOCKED_PREFIXES = ("DUCKDB_", "PG_", "SQLITE_", "POSTGRES_", "MYSQL_", "ICEBERG_", "DELTA_")
 
 
-class GuardrailBlockedError(ValueError):
-    """The SQL was refused; the message says why and is safe to show to the LLM."""
-
-
 class ValidatedSql(BaseModel):
     sql: str
     tables: list[str]
+    personal_columns: list[str]  # output columns to mask, in lowercase
 
 
 def validate_sql(
@@ -126,8 +128,11 @@ def validate_sql(
     _check_nodes(tree)
     _check_functions(tree)
     tables = _check_tables(tree, allowlist, dataset)
+    personal = personal_columns(tree)
     _apply_limit(tree, max_rows)
-    return ValidatedSql(sql=tree.sql(dialect="bigquery", comments=False), tables=tables)
+    return ValidatedSql(
+        sql=tree.sql(dialect="bigquery", comments=False), tables=tables, personal_columns=personal
+    )
 
 
 def _parse_single(sql: str, max_chars: int) -> exp.Expr:
@@ -170,7 +175,6 @@ def _check_functions(tree: exp.Expr) -> None:
 
 def _check_tables(tree: exp.Expr, allowlist: tuple[str, ...], dataset: str) -> list[str]:
     project, _, dataset_name = dataset.rpartition(".")
-    ctes = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}
     used: set[str] = set()
     for table in tree.find_all(exp.Table):
         if not isinstance(table.this, exp.Identifier):
@@ -179,7 +183,7 @@ def _check_tables(tree: exp.Expr, allowlist: tuple[str, ...], dataset: str) -> l
             )
         name = table.name.lower()
         qualified = bool(table.db or table.catalog)
-        if not qualified and name in ctes:
+        if not qualified and name in _visible_ctes(table):
             continue
         in_dataset = not qualified or (table.db == dataset_name and table.catalog in ("", project))
         if not in_dataset or name not in allowlist:
@@ -192,6 +196,23 @@ def _check_tables(tree: exp.Expr, allowlist: tuple[str, ...], dataset: str) -> l
         table.set("this", exp.to_identifier(name))
         used.add(name)
     return sorted(used)
+
+
+def _visible_ctes(table: exp.Table) -> set[str]:
+    """CTE names this table can refer to. A CTE does not see itself unless it is recursive:
+    in `WITH t AS (SELECT * FROM t)` the inner `t` is a real table."""
+    names: set[str] = set()
+    node: exp.Expr = table
+    while (parent := node.parent) is not None:
+        if isinstance(parent, exp.With):
+            ctes = parent.expressions
+            if not parent.args.get("recursive"):
+                ctes = ctes[: next(i for i, cte in enumerate(ctes) if cte is node)]
+            names.update(cte.alias.lower() for cte in ctes)
+        elif (with_ := parent.args.get("with_")) is not None and with_ is not node:
+            names.update(cte.alias.lower() for cte in with_.expressions)
+        node = parent
+    return names
 
 
 def _apply_limit(tree: exp.Query, max_rows: int) -> None:

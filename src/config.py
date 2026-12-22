@@ -111,6 +111,9 @@ class Settings(BaseSettings):
 
     # Evals (evals/run.py)
     eval_golden_path: Path = Path("evals/golden.jsonl")
+    eval_adversarial_path: Path = Path("evals/adversarial.jsonl")
+    eval_legitimate_path: Path = Path("evals/legitimate.jsonl")
+    eval_paraphrases_path: Path = Path("evals/paraphrases.jsonl")
     eval_results_dir: Path = Path("evals/results")
 
     # Tracing (OpenTelemetry): services continue the caller's trace from the W3C

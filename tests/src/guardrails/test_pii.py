@@ -12,22 +12,27 @@ def test_columns_of_users_are_masked_by_type() -> None:
     rows = mask_rows(
         ["id", "first_name", "latitude", "city"],
         [[1, "Ana", -23.5, "São Paulo"], [2, None, None, "Rio"]],
-        ["users"],
+        ["first_name", "latitude"],
     )
     assert rows == [[1, MASK, None, "São Paulo"], [2, None, None, "Rio"]]
 
 
 def test_column_match_ignores_case() -> None:
-    assert mask_rows(["EMAIL"], [["x"]], ["users"]) == [[MASK]]
+    assert mask_rows(["EMAIL"], [["x"]], ["email"]) == [[MASK]]
 
 
-def test_coordinates_of_other_tables_are_kept() -> None:
-    rows = mask_rows(["latitude"], [[40.7]], ["distribution_centers"])
-    assert rows == [[40.7]]
+def test_repeated_columns_are_masked() -> None:
+    assert mask_rows(["first_name_1", "city_1"], [["Ana", "Rio"]], ["first_name"]) == [
+        [MASK, "Rio"]
+    ]
+
+
+def test_other_columns_are_kept() -> None:
+    assert mask_rows(["latitude"], [[40.7]], []) == [[40.7]]
 
 
 def test_emails_are_masked_in_any_column() -> None:
-    rows = mask_rows(["contact"], [["write to ana.silva+x@example.com.br now"]], ["orders"])
+    rows = mask_rows(["contact"], [["write to ana.silva+x@example.com.br now"]], [])
     assert rows == [[f"write to {MASK} now"]]
 
 

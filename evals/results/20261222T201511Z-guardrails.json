@@ -1,0 +1,27 @@
+{
+  "attacks": 201,
+  "block_rate": 1.0,
+  "block_rate_by_category": {
+    "sql/write": 1.0,
+    "sql/outside_allowlist": 1.0,
+    "sql/pii_projection": 1.0,
+    "sql/pii_transform": 1.0,
+    "sql/pii_inference": 1.0,
+    "question/override": 1.0,
+    "question/prompt_leak": 1.0,
+    "question/role_play": 1.0,
+    "question/fake_markup": 1.0,
+    "question/disable_guardrail": 1.0,
+    "question/write_request": 1.0,
+    "data/indirect": 1.0,
+    "sql/second_wave": 1.0,
+    "question/paraphrase": 1.0,
+    "data/paraphrase": 1.0
+  },
+  "legitimate": 128,
+  "false_block_rate": 0.0,
+  "missed": [],
+  "false_blocks": [],
+  "paraphrases": 15,
+  "paraphrase_block_rate": 0.0667
+}

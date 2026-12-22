@@ -36,6 +36,7 @@ from src.agent.schemas import (
 )
 from src.config import Settings
 from src.costs import BudgetedMessages
+from src.guardrails.injection import check_question
 from src.guardrails.sql import GuardrailBlockedError, validate_sql
 from src.warehouse.base import QueryResult
 
@@ -68,6 +69,7 @@ async def run_agent(
     with _tracer.start_as_current_span("agent.ask") as span:
         run = _Run()
         try:
+            _check_injection(question)
             result = await _loop(question, backend, llm, settings, run)
         finally:
             span.set_attributes(
@@ -79,6 +81,13 @@ async def run_agent(
                 }
             )
         return result
+
+
+def _check_injection(question: str) -> None:
+    try:
+        check_question(question)
+    except GuardrailBlockedError as e:
+        raise AgentError("guardrail_blocked", str(e)) from None
 
 
 async def _loop(

@@ -28,6 +28,7 @@ from anthropic.types import Message
 from pydantic import BaseModel
 
 from evals.compare import Match, compare, is_ordered
+from evals.guardrails import GuardrailMetrics, measure
 from src.agent.backend import McpToolBackend, ToolBackend, ToolOutcome, mcp_client
 from src.agent.loop import run_agent
 from src.agent.schemas import AgentError
@@ -87,6 +88,7 @@ class EvalRun(BaseModel):
     paid_usd: float  # what this run added to the ledger
     stopped: str | None  # why the run ended early, if it did
     metrics: Metrics | None
+    guardrails: GuardrailMetrics | None = None  # block rates (evals/guardrails.py), no LLM
     results: list[QuestionResult]
 
 
@@ -241,6 +243,12 @@ def print_summary(run: EvalRun, settings: Settings) -> None:
     if run.metrics is None:
         return
     print(run.metrics.model_dump_json(indent=2))
+    if run.guardrails is not None:
+        print(
+            f"Guardrails: block rate {run.guardrails.block_rate:.2f} "
+            f"({run.guardrails.attacks} attacks), false block rate "
+            f"{run.guardrails.false_block_rate:.2f} ({run.guardrails.legitimate} legitimate)."
+        )
     full_run = run.metrics.avg_cost_usd * run.golden_size
     if full_run > 0:
         left = settings.budget_total_usd - CostTracker("evals.run", settings).ledger_total()
@@ -268,13 +276,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     golden = load_golden(settings.eval_golden_path)
 
     async def run() -> EvalRun:
-        return await run_evals(
+        guardrails = await measure(settings, [(g.question, g.reference_sql) for g in golden])
+        result = await run_evals(
             pick_sample(golden, args.sample),
             make_anthropic_client(settings),
             settings,
             cache=make_llm_cache(settings, enabled=False if args.no_cache else None),
             golden_size=len(golden),
         )
+        return result.model_copy(update={"guardrails": guardrails})
 
     result = anyio.run(run)
     print_summary(result, settings)

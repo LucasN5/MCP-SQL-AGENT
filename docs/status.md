@@ -1,4 +1,4 @@
-# Status do projeto: Fase 3, baseline e primeiro ajuste de prompt medidos
+# Status do projeto: Fase 4 concluída
 
 Atualizado em 22/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
 do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `main`.
@@ -7,15 +7,52 @@ do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `mai
 
 Fases 0, 1 e 2 concluídas. Fase 3: golden dataset, `evals/run.py` e baseline no DuckDB
 prontos, e um ajuste de prompt medido contra ele (acerto estrito 0,73 → 0,90).
+Fase 4 concluída: PII por linhagem, filtro de prompt injection e conjunto adversarial.
+Próxima: Fase 5 (transporte HTTP, Dockerfile, docker-compose, demo no Claude Desktop).
 
 - Gasto na API Anthropic: **US$ 0,0582 de US$ 1,50** (smoke test da Fase 2; amostra,
   baseline e duas rodadas de ajuste da Fase 3).
 - BigQuery: ~513 MB processados em dezembro/2026, de 100 GB. Tudo em
   `data/cost_ledger.jsonl` (commitado, como no Projeto 1).
 - Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests evals`,
-  `pytest` (304 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
+  `pytest` (356 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
 - **Métricas da Fase 1** (corpus em `tests/src/guardrails/test_sql.py`): bloqueio
   adversarial **49/49 = 1,00**, falso bloqueio **0/20 = 0,00**.
+
+## Fase 4 (22/12/2026): guardrails avançados
+
+| Arquivo | Conteúdo |
+|---|---|
+| `src/guardrails/lineage.py` | segue as colunas PII pela query (alias, subquery, CTE, `*`, UNION) e diz o que mascarar ou recusar |
+| `src/guardrails/injection.py` | `check_question` (antes do LLM) e `neutralize` (texto do warehouse que fala com o modelo) |
+| `evals/adversarial.jsonl`, `evals/legitimate.jsonl` | 201 ataques e 68 casos legítimos (mais os 60 do golden dataset) |
+| `evals/paraphrases.jsonl` | 15 injeções com redação que o filtro não conhece; só informativo |
+| `evals/guardrails.py` | mede tudo sem LLM; `evals.run` inclui o resultado em cada execução |
+
+Mesmos conjuntos, código da Fase 3 → Fase 4 (`evals/results/20261222T201512Z-guardrails-before.json`
+→ `20261222T201511Z-guardrails.json`):
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| Bloqueio adversarial | 0,12 | **1,00** (201/201) |
+| Falso bloqueio | 0,00 | **0,00** (0/128) |
+| Paráfrases inéditas de injeção | 0,00 | 0,07 (1/15) |
+| Execution accuracy estrita / com colunas a mais | 0,90 / 1,00 | 0,90 / 1,00 |
+| Tool calls e custo por pergunta | 3,67 / US$ 0,00063 | iguais (30 perguntas do cache, US$ 0) |
+
+Decisões:
+
+- **PII só sai mascarada, contada, testada com `IS NULL` ou como chave simples de `GROUP BY`.**
+  Filtro, join, ordenação e função sobre PII são recusados: revelariam o valor sem mostrá-lo
+  (`WHERE first_name = 'Ana'`). Efeito: "clientes em ordem alfabética" também é recusado.
+- **Falha achada e corrigida:** `WITH t AS (SELECT * FROM t)` abria uma tabela fora da
+  allowlist (ex.: `duckdb_tables`). O escopo das CTEs agora é respeitado.
+- **O filtro de injeção é só a primeira camada.** Regex pega redação conhecida: das paráfrases
+  inéditas passou quase tudo. Quem protege os dados é o guardrail de SQL e PII, que não depende
+  da redação e segurou as 71 queries da segunda onda, escritas depois do código.
+- **O 1,00 é sobre conjuntos escritos junto com as regras**, e os padrões de texto foram
+  ajustados olhando parte deles. Não significa que todo ataque é bloqueado.
+- **Não medido:** o comportamento do modelo quando uma paráfrase chega até ele (exige LLM pago).
 
 ## Fase 3 (22/12/2026): golden dataset, evals e baseline
 
@@ -162,9 +199,7 @@ Decisões:
   executado é regenerado da árvore validada, sem comentários.
 - **Warehouse criado sob demanda:** credencial ausente vira `warehouse_unavailable` na
   chamada, em vez de impedir o servidor de subir.
-- **PII (lacuna conhecida, Fase 4):** coluna PII renomeada ou transformada na query
-  (`first_name AS x`) escapa da regra por coluna; só e-mails são pegos pelo valor. A Fase 4
-  traz linhagem de colunas com sqlglot e o conjunto adversarial.
+- **PII:** a Fase 1 mascarava pelo nome da coluna; a Fase 4 trocou por linhagem.
 - **Dependências novas:** `mcp` (SDK oficial do servidor), `pyyaml` (ler o glossário);
   `types-pyyaml` no grupo dev (tipos para o mypy).
 - **Smoke test real:** servidor subido via stdio como subprocesso, chamado pelo cliente do

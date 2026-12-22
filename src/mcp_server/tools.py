@@ -24,6 +24,7 @@ from pydantic import BaseModel
 from src.config import Settings
 from src.costs import BudgetExceededError, CostTracker, QueryTooExpensiveError
 from src.glossary import Glossary, GlossaryEntry
+from src.guardrails.injection import neutralize
 from src.guardrails.pii import mask_records, mask_rows
 from src.guardrails.sql import GuardrailBlockedError, validate_sql
 from src.warehouse import make_warehouse
@@ -126,7 +127,8 @@ class ToolService:
         def run() -> TableSchema:
             schema = self.warehouse.describe_table(table.strip().lower())
             masked = mask_records(schema.sample_rows, [schema.name])
-            return schema.model_copy(update={"sample_rows": masked})
+            rows = [{k: neutralize(v) for k, v in record.items()} for record in masked]
+            return schema.model_copy(update={"sample_rows": rows})
 
         return _traced("describe_table", run)
 
@@ -141,7 +143,8 @@ class ToolService:
                 max_chars=s.max_sql_chars,
             )
             result = self.warehouse.execute(validated.sql, s.max_rows, s.query_timeout_s)
-            rows = mask_rows(result.columns, result.rows, validated.tables)
+            masked = mask_rows(result.columns, result.rows, validated.personal_columns)
+            rows = [[neutralize(v) for v in row] for row in masked]
             return result.model_copy(update={"rows": rows})
 
         return _traced("run_query", run)

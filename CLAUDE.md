@@ -49,6 +49,7 @@ uv run pytest -m integration                     # paridade BigQuery x DuckDB (r
 uv run ruff check . && uv run ruff format .
 uv run mypy src
 uv run python -m evals.run --warehouse duckdb    # evals (padrão: DuckDB, custo zero de warehouse)
+uv run python -m evals.guardrails                # só guardrails: sem LLM, custo zero
 docker compose --profile app up -d --build       # stack completa (a partir da fase 5)
 docker compose --profile app down                # o down também precisa do profile
 ```
@@ -64,7 +65,7 @@ docker compose --profile app down                # o down também precisa do pro
 ```
 src/
   warehouse/    base.py (interface Warehouse), bigquery.py, duckdb.py
-  guardrails/   sql.py (validação read-only), pii.py (mascaramento), injection.py
+  guardrails/   sql.py (validação read-only), lineage.py (rastreio de PII), pii.py (mascaramento), injection.py
   mcp_server/   __main__.py, tools.py
   agent/        loop.py (tool calling), schemas.py (structured outputs), prompts.py
   api/          FastAPI: main.py, schemas.py
@@ -78,7 +79,8 @@ data/
   sample/       amostra do thelook_ecommerce em parquet (commitar, pequena)
 evals/
   golden.jsonl  question, reference_sql, type
-  adversarial.jsonl  ataques que os guardrails devem bloquear
+  adversarial.jsonl  ataques que os guardrails devem bloquear (legitimate.jsonl: o que não pode ser bloqueado)
+  guardrails.py  taxa de bloqueio e de falso bloqueio, sem LLM
   run.py        execution accuracy e taxa de bloqueio
   gate.py       gate do CI: só determinístico, falha se algo custaria dinheiro
   results/      um JSON por execução (commitar)
