@@ -1,0 +1,3 @@
+# Shell scripts run under bash (Claude Code hooks via Git Bash on Windows):
+# CRLF line endings break them, so keep LF on every platform.
+*.sh text eol=lf
