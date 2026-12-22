@@ -1,0 +1,45 @@
+{
+ "id": "msg_011CiHGHrvtFUwdDWuwVdhKJ",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS4gYKEAgkGAI4AUIIdGhpbmtpbmcSDItM6Owi7uLzYvU3+xoMH1mRnHkaKXl/Zv6OIjAqtoj26sNPVfd+gT77XkChkNNKhXNahdnDQ4DH0iwnYrzB69y2Bx619gu8u6VyS2Aq/wVA4DyFbAnGuEMLvIyCP3xd3kkhRk0OZOoDnzaZ6fe9qZvBMYhEHgiQSQswOm5/WofVUmFd/ue0GryByYkcNtYms4vUX28mU3SUejDFrb0SQNy0pWneluS+wbDH0wVQkuCMi1dw2+72YLkvkITuA8FvFSI5uv6zMlqJQBhOBE/DQPkZWR/YE8zEtJm+RobuubnoB05/HzM8uMfIU9pHxX3AIPXXq6U03CZJNcZ4phy07UMBtv4Rds2Tr+fk0IGs3Ic2ebrL8xmBTX/NIPP1/JuPzglQdqsTWIru4Y0cXzLBi47o3kMk7WPoZ8VjlBBgLBz7Coz8VyMxqNglDORfg8u3aA/T0yYNUjUNKxW2Cfh9F6Z4q0zMTCB3CYj5O9fQd6R3i+hPf/4lvFlCKvq10Ymr6Z2fXf1eUrwbARy7C/TYwO8VZrfqBYFe9ORqMfgUn9dU3dr1aMMSHsv+jYvUZJehcNv4ws9kDWqPdKQPn/WwN6IS1pvdQ4rhPGl56p8TuAYKEUiOIDWBGlA8aY3oLzO1SFca7Em/+33zxLkWhY6qjcAbvUaDxr0jWQncSWUxpTVQ09qQNM0zoPbcK51PQVVTo/m1kWIFOxqD63RBJVkhfaaqJSMYlzlNHQpSk3qhNxWPRKGC7Uz0k3iE9attrfTEvYYSgCsTDAiAgYiEqs59r9B4JNk6EBedl6+hTrqswxagtmmKSCLyTzWg6rH9Wow3LEw5laUhjSR9raI37rLSD3WvQWwiKas4VwNsR8ssNBb6ETghjfpb+Y9VyyR5EJCHeGMY0oWulKVF2V7VSty9+5b5EFsb/SSyr1uc6Lx3X4CoFSH1OTUd5yLekezLziHxfRFrXorMjhUxWhn3W9YyCPkk+isv+FRDIiROrYhc2N/TCocAFAbvTsa+z4d/jJaSU/uEJ4xOnIvLzBD1K3H1vP9dXiErTWrVA0D4RZ34sgkKFsoNz4ViMI8URRDAj5NtiA7C0JI0xZecwxmyM7V+peTFtw5BKH5Da/BLq2TDwRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01V1aaA3WbQ5JyqZWrEREuvf",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 127
+  },
+  "cache_creation_input_tokens": 127,
+  "cache_read_input_tokens": 2047,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 104,
+  "output_tokens_details": {
+   "thinking_tokens": 76
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

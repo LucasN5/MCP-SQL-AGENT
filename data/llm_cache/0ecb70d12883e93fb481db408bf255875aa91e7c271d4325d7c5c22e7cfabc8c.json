@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiHGM1mn8CLHz9oUtTZKA",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS+gcKEAgkGAI4AUIIdGhpbmtpbmcSDHy5QVMWiSYSEKi4ARoMuPsER5MeEfTuOZfXIjBBfK4yi3BHN6El2thNBYGIQ25V3hlLhbKWAUrf+52CWjXf2wiPwHfxUfFs3/LZdtAqlwfbp4YOBzhd3+/gRCqYq5g/kklJ3TdN17Uhi0dBEeyKVnjf8Cew0KQ7BWJ7T9qGbgeYpREQVye3ZNpxq70yuxmQrKPltu+kyf40eSJ4/v8dUqrOJc9QzQb6uYneWw2qCPL94k+d1ENxgueYbghIB/TNUjutqgTGNAM03hZ8AGOLVTfKmIuO9wGhlPnH9p/ZonQHnT8cOdoSipWZeemkfeRMrLd30BVmZtXZd4DryhA9+PCcQ34cFS4zpMDvUQWHElSXgxC66j9bdwu+JrcbDIMLw36YQEfEzJ2SBntVzd9AUBUQq0gKojezaqXMqOUnw6RTz16PGuz1HlSZCoNcI16BsSv7kuQhSkkgl82uwbphvBfsWvO3OV62AVRdX4IkF83GSzxAfBpN345jdO6XvsEKwyS/dt2eDJLYR3ajXzs++6C2m2fRRqVwdtTilnXB4IOoq5dc9PJZeXFKnNqjR2wkfMsdKqvwqJHUTobUTQQQ1RQofaWyX4izhKGYvOfmFZCSGZJYqTNynrmqDsLRRfNgHGQ5/fC4O0OWQyTLpcDsiLTnRi42lNJOljyjNkMmwDscE7BwVne/sK46/ikQWrxFqwzX9iGYg+WC4emFt97otY2DSGMzDeZpgXIiypHItGVUWd/bMR0ibZh39XExyxDtUQmOhwT0iORUlcLSWZH1OiKmOLI5gQy18u/vwO2kg9JM0Pn67IMc/CvVrZAXYTletqs37C2fZsFImyY9zU3GyvRS05bPphFyrwdIjyY2/WNSHxNNcasdx5bYwoCprUO3kdwr0ucLqsIuHncxZxhvc5GCeupAFf/FHAk0Cw4omhcB9ihGEsEaaY3Ro0DRKSmVISJay3RBj+hZQUhIQrUOa5cbP+gp/z2HuC2r57UPRgswMX+D1TY9wTnzyfz7mbjVFABy33f/3a49Xz8WId43ZKVXFp8KFDxCp+OOaVU7iPx7qZG00M8zdlp8OpvME2Diq+HNBgVOqUR85tysZlyStT/FHsXEq0pvNGYEayIphnrA/74wDtptnyfo+Dr2IN4VqCk7sIjvO6WG8PO8U6jkrt+r1k0a/deGwovQcB0nrP362c6Q4qF2Ank51jJA/YRauPHrL52w+4MA76SNXgYKx0CGaAhuUReflQ0NXk73oO6Hg2upm40ZYTtLs7L8IiZ+ri/4JovSndicsI9JErHBVuJHN9/H8Wa6Xu+dDjxSd9tPclcKIW+/GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01CxgAgACAJfTUhNhjNZWTRT",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT u.traffic_source, SAFE_DIVIDE(SUM(oi.sale_price), COUNT(DISTINCT oi.order_id)) AS ticket_medio FROM order_items oi JOIN users u ON oi.user_id = u.id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY u.traffic_source ORDER BY ticket_medio DESC",
+    "tables_used": [
+     "order_items",
+     "users"
+    ],
+    "reasoning": "Applies the glossary definition of ticket médio (receita / pedidos distintos, excluding cancelled and returned) and groups by the customer's traffic source from the users table."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1702
+  },
+  "cache_creation_input_tokens": 1702,
+  "cache_read_input_tokens": 2900,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 406,
+  "output_tokens_details": {
+   "thinking_tokens": 104
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

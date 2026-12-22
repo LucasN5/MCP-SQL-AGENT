@@ -1,0 +1,47 @@
+{
+ "id": "msg_011CiHMjgqyC6NRYisDytLP4",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS7gYKEAgkGAI4AUIIdGhpbmtpbmcSDCt7025f2bHa609+WBoMd7RDIPjZkkLiLYA1IjBlZX7vXGHAFHkRypjXtLuLMJYVhTkaegdA9bG1c9GWY4u3FWz1ZUEGQxagvWDYpGkqiwbif3/0O7RnM8KWH8+OVMRM8HsEXRtJuh8oUAW66CqXsuYE9fawJ+/n0PpBMd+YEtKQzrI/Bg9t5dBYPSpobuHJS7gjeTdjYZ5jw5TRg1K1gwyZKBVOnwLa9A7tXMbwflIwgZOZ3aIEILcnFO0qMHg9fmVyMmAZYFEx29NOo3zWugL0ehUKbm/TJ8M9wFvTg7QUlYuSfIDa13BcbWYgrrx451Y19WSThgF3URTKFqje9bV5eoeb8w6YTYgZ5CZxGNkEVXu3F2zcQ2kaoqsNcUxoN/JOeFevpdafb1BH8Skeo+e5eGbUZlV/SSxTnbCRc4FEDOJ8GSd0Zf9qFVQuv1HrpvmVoqDHOHQqmSKM9jQZNUXWX1G3O5x/99NDAv00abc45rldTJw7nkh+xLA9Wt+YsS8CDMU/EUHhipucOOPPPNlJBKaci1IES1NZKoFBlzY1vgtjPUJeC684/+QlFyoFAnouVwVGQ2Q+P+zEbpptrqG7iJl2OKLA7FZDYPHV6KMnPb5WxYMlKu9qJqIO8+CnmltgNTSILDhdRSo8wD2wxjNqypEArN5KGJRJbszgy2kG3huEAQYju8IyUzVdnJ6LlaFuHd+sYcMEhFMjdi9CIO8NYEaCXfWDlSXfcE6VooSXNBU3oif3M7DhLhQ9VRe1Grb0IaSuoH5UTYne/UlAbjg0Og+XykWA3X8k9coKP7XaNPFZ8AILeWntWvjjK8+rpk+iyAsXdzGtQyZA2eJqYtTLubrOkgv0micHjU+hklle0ZoDNqSmLJ0pPl1LFbnk03eJt4i40QM/g8qVaCS+Bs72Fo3sEfHaD0ptpfTips/2eDor/hZLY9s43TKw0OdwwYDY5TFYMkjzfpRA5kbuIYkIwiY952W66ZX5LF1e+xNdZ98T7a+dB/jtwceT2Cd6pyqrhERhrIeGcmMJdhkXQ/qqmpwQYtGMGbWM9VjxhcuQZBVcTrjp13u+tr+5IqfDCGk/YmW4LmTkgnSQeQAsCZuKV8rSXl2LrTCw6LuTjjWwpICFK+RDzPPQqBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01SFvV9bGuBohXvE8iYMdrtS",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "table": "order_items"
+   },
+   "name": "describe_table",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 723
+  },
+  "cache_creation_input_tokens": 723,
+  "cache_read_input_tokens": 2216,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 105,
+  "output_tokens_details": {
+   "thinking_tokens": 54
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

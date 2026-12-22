@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiHGPTBYrrTLh4ZPYjm3R",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS0wYKEAgkGAI4AUIIdGhpbmtpbmcSDCNX45vcFFD+3pwChxoMsKmfoQI3P6zEYh3eIjApDAsX5MualGyOxc6a4APQg2m6D8xiNzVJmQ+zYFtceLE8rBuEKGAIs02f9ltNqmIq8AVFfdRpKMH0hRBUj4h7OrjFTtbAT0dWnPlXDiGs3V4gOG1+oSfzL4c4/OD41UgJ0TiWT9/yq+EpyNftSwOwVmM9ADDRSw+xa2RrgEqkI/3KQ2F0eplrqwEHMXX9+rRvKktTmY3IAKs04UQP71irEXWvd2CnRhBm7213+pJYWe+CrsP15sKjbx5RnwZPosdKAMvZHQ6Ue9hh5trMlthQZoeb3SncAXIknaMnKEpiY7immnidtXNRz3a64D8YqJuniMJ61WQuceHdPTvbN9xnKooE2bXpPy4lyB0WgwzLNN7t0RIMHO3qE72iIXA6kvPCXe2BDlQmb6uj4A4SCL3roXCBkiIXvSjUY7kd/ziy1ws+AFAUSm8/ruwb2TV2Eo+Ce/uDhzjqFXh955fg0kYNkYwn0P8eFgvHvM9I/6RsDSLZL+8xWOGE0o166R1ioQiRNvfqor2NJ6pALfzKXQjRyiao5vT/FYfxlrqSmmFe716s5IBQaXJNo1ylDyCMVtr25+KcPe2vVB300am70dskXt3eYLwjQANkWgSv3Hma28rag5Gk97jFubHQdv8aiFYr+U10cBu69OrUXDVe0lGcEc2jOOficSPRDBXli6Wo/513atk2rNQTy0GLYBKLyf2+Op5GUYgxlAWb7PsJlLrxa4fKYO8Aq2P3vieIgFDcRQgnixb6ItR2B5vLWWfG/YSCsmNkPcWbiPYFD72DMZGDw4+jrCpcuUqh+kIk1l2SOeHAo2Qu1hyAJLNQKYFiqtqjn24MQJ5mVxg6t6bLtf2h0ccyrZPzZaQ04QexSXxITgvhjuvGNEv/d9foWHTy1Jv1NbdQ25pguncQrc5jxvZNXjbd94XFbzPCdzkReLVA6i9NaYxNdXimS+YlgqohIqlLSBsQE8EcBy2amHsSHbMFqSzKe5edGuXSr6GbK9ldskNqPhI8b968MJVOMv26tIlX6Tcj9YzvigkE8PVT67St4hDODY7M3U5sJnBiKo+5X9rUDRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01KAP19gDb54RnDALnYktfVJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT COUNT(*) AS produtos_sem_pedidos FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.id)",
+    "tables_used": [
+     "products",
+     "order_items"
+    ],
+    "reasoning": "Conta produtos do catálogo sem nenhum item de pedido em order_items, independentemente do status, usando NOT EXISTS para evitar problemas com NULL."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1458
+  },
+  "cache_creation_input_tokens": 1458,
+  "cache_read_input_tokens": 2595,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 286,
+  "output_tokens_details": {
+   "thinking_tokens": 55
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

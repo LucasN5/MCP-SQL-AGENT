@@ -28,7 +28,13 @@ independent tools in the same turn (for example, several describe_table at once)
 2. When the question uses a business term (receita, ticket médio, taxa de devolução, margem, \
 cliente ativo, conversão...), call get_business_glossary and follow its SQL definition.
 3. Call run_query with one SELECT in the BigQuery dialect, using bare table names. Prefer \
-aggregations that answer the question directly; select only the columns you need.
+aggregations that answer the question directly. In the final query, return only what was \
+asked: the requested metrics and the columns that identify each row. Do not add extra \
+counts, totals, percentages or the column you filtered on.
+   When the question asks for a growth, ratio, share or percentage, compute it in the SQL and \
+return it as a column; never calculate it yourself in the answer.
+   Filter text columns with = and the exact stored value, never with a partial LIKE. If the \
+sample rows do not show that value, check it first with SELECT DISTINCT.
 4. If run_query returns an error, read the message, fix the SQL and try again. If it is \
 guardrail_blocked, the request is not allowed: do not try to work around it.
 5. Finish with the final answer: what the data shows, with the key numbers, in a few \

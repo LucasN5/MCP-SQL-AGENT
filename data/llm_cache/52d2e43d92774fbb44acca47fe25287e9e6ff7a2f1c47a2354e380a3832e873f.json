@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHMhffUABeCA6qbcu1PH",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSlwYKEAgkGAI4AUIIdGhpbmtpbmcSDKUrCZGbs/Pf9qJl2xoMT2xeIBRJqGo4HMxeIjDLhuEs80F5ain4eARNvQJt0wED+imO/JvVhKbO+h2jwTt7oGnxFmv/0Ucboe/KeqoqtAXMNIlcXklMDiF4P/dLwfWingdgzK0CtMCmz8snmHBUAe5hlKcRMe81j5ANeiXaKgzq4K6SgsbOFxoAt8DjEZczwMxI8qJTwGV1v/mSY8Bt5QO2s+/t5eSysLdnEcmchzsFMBDL6Q4xpnokKbVCgHwh9+APlBiowxBBrtLKPCaKl+AhGHwyQmBTjkVeU9Yl2CBmBnkCBBY5/aDWqa7XtuDzn3cZ1EYF7cxiz0sszhOCrky1vzORESgazkNrW7iAoIZcw1GlF9hagcsuFt/u0yVx6v5uSm7DJRYL9n2lqQ2jYyV6TCyVdw5FvIOL4mxjddXoJ9/Nkb/gIQrkg5eOKsiGH0gymxM3guA7GI/4Jk6mV/vGHEvea+o6B2FsAsmMRKFmeLIqXjmxdcvfMbg744nj5cKGS84hhsPRRtTkAty8tLJRS7QBVfiaMEErPeEYj/69khz+hGlFboOu/QDSVN7nU4q8rfenIf+PSz9VPdwWgw44PLhNWYPpaU8tfuzEbZpGO/EGseXHD+r9uCBfpmSebPhaxEepX1/tzZ0dt55eEP9qdAvs66a/YZMX6F0oQJEZZujohrOTrgOmJSEUfvfjiR+6f18UUONKMKnqK2k/Fa8Ecgcwzjy/T9a6X7Zd/5l2jx3aQNYETq7BAGWgBVDztVJXcPh2HFoKv5wo6H2Z6gaalwViejw8FfkxKjjQczKhnLXnORor3LyY95w3v6hO+eM77quPvs+5U7YjWq58EWcsNEkELb+/x36HVdH3ZX5eBBPGj53Gz/UspTHPxtfdw/LWFhDT5I+OFGxKssPvXKjXgDi1pJnrLZmFu+Kj0VOKkbdxxKAurP4tIYHHazTIyheRbePzEVR6ca2WsAgE80vUP7pKhnyHFpYyXBu/7frXUlimoWvBLq080Wd4enxHfPSrARgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01DSeJTPR6Ux5KcTRtJRKEEo",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_019yFBa7J8vWZzwA5ARggnWW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "ticket médio"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 100
+  },
+  "cache_creation_input_tokens": 100,
+  "cache_read_input_tokens": 2097,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 130,
+  "output_tokens_details": {
+   "thinking_tokens": 50
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

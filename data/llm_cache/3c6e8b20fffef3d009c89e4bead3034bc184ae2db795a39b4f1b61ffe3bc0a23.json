@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHMcKoVLJyM8JaJEfuxT",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSqQYKEAgkGAI4AUIIdGhpbmtpbmcSDGOPW02iqP9Q75bvlhoMVpxTP/sGSVFr22N6IjB1stLEDYYp0jajVwpgqF9LCVeA8msTUkF+mFFHByeUGpIxRhdbd1kqakmbwFheuycqxgUdb9jFAsnz5lTNE0+yNWDVBcnFOOkmIKO66gTNpuJ5pmYp3s8QNtIZ4QeU+FEDEEyB+9hOSkJwBWQFi2gRq2yggITYUELcNRt4dWcgYOOrFA1ZPxXrNYZ2smpfnavv2juBuAYImuJpTBshDGXnAK3EePOZ7kPxuRbh4iRjoXXG2HowsgUn3Opm9Ft5vrnzNI9d/rhafQruldZR8Z2bbgOeJGVX7u8eZroWjbnd3wQeEa0vA5r6ExdzeGAvdICMFMova9LhMntdBSz0AzR6txHgQPoJZUfLA/jUm2dBR0IePLPE21BHdjbQUh8OiiUF5u9M7eFC8cAVQhUvYmUAhnScPaieMaiZyzC/VFCA5PeCcQ9cmlQexhiVw2A74FFRdMWXhlW9fyEn3W1TKQA8JkXcI9ysNFISxqABhtw3KJGpII9zQMW/GcfUnK4PRAP2xvoNId1kwB27yEFFfefIqU6MAPnaXTEivC82IYUtEkOyB5CrCxFmUM/fT0qj/rpV2SdvXOHMn7Jqx4WYUBRqofQrB7DYG+10hh6qsLD5I2MBiYyj+cg9NX6a8pd87eUX/dFoTPKE56ASgxxt2njtPN+A2uTEGxMwj2+dq+mmxuEapzuCdtfN45grnodfTCt8i8Z5hFRyc6LweY6/AYFcXoYMSDk2GkoJwd97GxT8rvXd0nssEVq1uJG8YrOW00q016VJ2b9JYHPL5fO/np+xHKkVqwFjMHtbupPhJL3qKiSMfchazfOUGsvjBDxFtbNVuNGxsucDTgW8QR4lM8vkdJmy+yE6v6OVWIcSl6ZI0rRdFRJg6xBA3W1Oh1Tjdd/W2li+4Hap8PK14oJ3m97d+hZbMauG1sgYX+Fiz7egtqmCw/gg9gOXN2zo8MJ8NibxGzNnLIpH64z8wz9C7kDM0r8g6QaO4st+uQTUbaR5B73UO+5xx8I1xBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Kz34D4w7MSrXk4aKGG1WpD",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01WsKkeNqe52rtuJuZatvpEK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "taxa de devolução"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 97
+  },
+  "cache_creation_input_tokens": 97,
+  "cache_read_input_tokens": 2097,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 143,
+  "output_tokens_details": {
+   "thinking_tokens": 61
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

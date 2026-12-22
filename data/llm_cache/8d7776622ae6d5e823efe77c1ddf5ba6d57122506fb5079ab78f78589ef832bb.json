@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiHGEqi8Z5Vk65wqG3Yns",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS6AYKEAgkGAI4AUIIdGhpbmtpbmcSDDvAThnQQeFDajqWDxoMOJ76CkD8g4yl5y5xIjASydI9ha3TP3MRG9vnhtWH3huEs2srsuJMLq0YgsywTgbl9Ca8b2mHXGf99s8sT0cqhQYV3lyQ2bQaZnFhpxGPmYQGlo2VX+ELKEidzzvfoX/2WSCaBOWgv1vt6QGt/uOC+Dlh/TFJ4XhlFB1W509rc+06Y8UDCW2vibFJUCrvDNDg16cpSyjUV4lD8BKCwF1eqWfMfvxN0ugZ6e7o0aQWVPAgmYlSpMvwogK6iI2R830J0i4rqyU9kyA4BAZj1ImgrJ7FHZNp68Cd2A/IekWBRRhCDbx3bB3Ge7fwrrKFz+QEdHb4rxKIt1WlphjnLES0o+S4m+ZrRi/1eOWLY8iQt9rWNYL+jhchx6zOvCsEHXVV800Fj4T5BcFAMaHTB4cbI0yYvaphbzGINKRWItSNVWQkVD2IjXkx4QnHgBJVSihgX7rMcbYWIFXRaFbQmyR0lyPxYlpdMpqOswcOGoghRFD4KW30bwWc/dbmzveFbNJENERIZFc9UlTMaGgPV1DFH8L6fc+f4ivB+Zt/gPQHhbX2OB+aM0uCBOVxY+gfIUhKcxZKfqvI5KhoxfCD1CKWslx09A4AsE8V1ZcF/RKt7LeSoqc6A1Se38NkFBfbpz/SVLwo4jCbd1OUJMsUn+heqT/wcM2mG9A4I8c9V5EUMtgSmRGuzRvpy/B0ob+xu9iBuzxiY2x4tEoqiSGO1ECUSXP+utt08SoG3ft7tf6DjA7A+aAVTFeyo7lO6P7edKtG3pOnbKeMmzJO/TdqILY/aGdl63WADU+T4KcWnkVzusEAeVm9XtpoL4o0GpvPx7uD8Pz7eJchu8rllHAhqfkiGIESCk6VlIi9dFHdag9OvWtJFfq00QwSdSt8vi1c6sWJJ72ydbs+El93QkI4ZmarEmiDArfg8TxB8MoiHKWBiFPRKuxF0rTCxgKxfhywkP04LnNkKAU7N5VGbnWYJvtYnLWkpdEtoe9tCkhlrunWs2YgSKGhoVNN8mZEpFJv0jiksg80MEhvWGOtuzsDEctBWQXzUabRvia2XxamR1b1UUUUAB8ZuRnrKuexwgrLLjE5WfR//FWMoVQaCJ/yzaT83kQTmlsjRhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01F2e64SReYtxkWEgeaSdi5k",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT SUM(sale_price) AS receita_total FROM order_items WHERE status NOT IN ('Cancelled', 'Returned') AND created_at >= TIMESTAMP('2025-01-01') AND created_at < TIMESTAMP('2026-01-01')",
+    "tables_used": [
+     "order_items"
+    ],
+    "reasoning": "Receita conforme glossário (sale_price excluindo Cancelled e Returned), filtrada pelo created_at dos itens em 2025."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 752
+  },
+  "cache_creation_input_tokens": 752,
+  "cache_read_input_tokens": 2865,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 310,
+  "output_tokens_details": {
+   "thinking_tokens": 69
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

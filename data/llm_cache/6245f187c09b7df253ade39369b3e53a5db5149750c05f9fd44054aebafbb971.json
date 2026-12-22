@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiHGFs3XY1sqtyn4pMyug",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"A margem bruta total é de aproximadamente US$ 82.930,42. Ela foi calculada como a receita dos itens (sale_price) menos o custo dos produtos vendidos (products.cost), considerando apenas itens sem status Cancelled ou Returned, conforme a definição do glossário.\",\"chart_spec\":null}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 283
+  },
+  "cache_creation_input_tokens": 283,
+  "cache_read_input_tokens": 2976,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 117,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

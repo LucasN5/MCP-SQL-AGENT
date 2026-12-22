@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHMguc6LeexXpiQ5V6FZ",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSiQYKEAgkGAI4AUIIdGhpbmtpbmcSDMvoSYpV/iOJRQPegBoMZmxTB/glgEbd55C3IjCTj2vfDiT8Jp+66qTJ/IyGiUy9xGuuRXDPUxDiPvHLqspxR+fQNWPcrPzbg3Nt64MqpgXYtBk3hB4Q6FrtGVVvFIMaDlt3yxiyaKGms3jylWilESykn7TGmZetIeMed+FRyDhHgy+QThYGEF1ENuQKDht8tNgc7mf6+tTsi5wpZzqm/g2MXJ8txIaMnKSI1CD03VM9q/GAxJCkaWhCGIPKY7hv26PUU4IGG38nBIGC07ZhBo1AEErwMKqGdCDlKNsUSM4kQ7rhpuhHIs8Kc/iC05Vut97iyv69+KwoBBMjLGpPrXPUQOySJXP4Dggq44v6wzb8mzG1dOdWGunQ1oY9iu6stDIsX2tArIE4KjnX16v7rxu43n7mMi93N6j7IhP4cwTxIqVfG4BNYDfPrKqoVjB+/1hdPhgZ6ci5JE9njklaxo2Xu5HNTlBNQLla3rkDkNwnPN8MSOa0Am3rObTsJGxs+G9zb+W7xXV3S76es4OU9N6iPyfKSGe7W5B+mJajZIAGFooWfYPfxeXb8QP18kqGAE8U9J90UwTtV4j7/M8qpf0qy1yJWF134qy9Wfu1FF/KlDEH2LC9/XeT4JU15//WBKrAz+XlEx/J/wijL6y22drvnNitflw84ju9F5JRDFKBEdMFFf8lN+9trefL+WHW1fZp0nGM/LAJz+sZh8O7xTtkRVUeN1ke8KuwtDBQFi9eOXpMaFuKtENB6KUD4TBEj6iw3VDrhFFUbg62XIeZJXorrdq+BQDjP08eu0pB+9hS3cZlHGrzXJhkKgZMMxvdA7CcqlGqXgUDzO+gKaezk/JOhxqAQwHyZKlcORrAHV/oxuRzyOkQWyv8Sj4cEg2fH89UriMfuFVQ+V/fFW/kOl3JCaw56EYHm17Jaecm7DE1SOSIc95B9oJyKYdj0gOp+vZcEPAUxTDtqODDDP4j822ld1UNqoqyu3qRyWWDPElNb3FPsSMYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01VHgw5bcWGSfz2bLpxF6QXd",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01E3WfAXEodfhWVxrsHKJmAV",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "receita"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 119
+  },
+  "cache_creation_input_tokens": 119,
+  "cache_read_input_tokens": 2097,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 122,
+  "output_tokens_details": {
+   "thinking_tokens": 45
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

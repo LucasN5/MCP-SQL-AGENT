@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiHGK48cHnrvREkNyGiQn",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"Considerando todos os status, a contagem de pedidos criados por ano foi: 2019: 23; 2020: 54; 2021: 102; 2022: 164; 2023: 257; 2024: 349; 2025: 530; 2026: 1.039. Os pedidos cresceram em todos os anos, com o maior volume em 2026. Total de pedidos no período: 2.518.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"ano\",\"y\":\"total_pedidos\",\"title\":\"Pedidos criados por ano (todos os status)\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 284
+  },
+  "cache_creation_input_tokens": 284,
+  "cache_read_input_tokens": 3227,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 188,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

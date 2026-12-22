@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiHGGQhXdUHR55azEH6hX",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS2wgKEAgkGAI4AUIIdGhpbmtpbmcSDJXF6AYCHNPVVtqmGhoMsnxeFlsQuZBGd0cjIjAEIxj9Vp/F29w2jcmNCmORH/q/gythatYKBdBS7CTcqlpT1yJ6DU9Jy2lTin64zoEq+AfvSvLeIc/YTGoTWO79PzWcgp1lSHoZ78AN/9C3Bwf2TQmUyTcvLjIOXvv8KYbe3kp+d5YZTBZof5fzVXCPSKQtF9yEFRPDzOzGjEgGmw2jVPJ0V6UjaNP6UQKyTmtelSMGtODM2zumn8sJADfYFA1P7oknvyWzab0rHrwb8gKtB2bo8Hazgdy61WCTScgxz+30wby1DB002oAb+dyYkzXD2fiP0xA26LhEn/M9urPtID6gHTkqoe5aoUEH/CB3md9T5kjBbjq4eeO3faV9YhXvks4A/Aq+25s5UCmjG6unVawr9TQFosX8KkN4t+vNBmDLi7+iXKuGeLaL8cBBcJ6lfIZieOURZckLkeCj6sy8fdIidFyZx0IhHNu0KSMAjJZosGsvWF8iccP6tPp+Dgl6xnTsB11eNpqulRgm3UnQr8xLqQ6fKkBqC/4I9ZvqDpmwL0i1NylTuzVuGQXSQzG3U6+5CyN5QtNzOUucLHYeMVkc0AlYyen3UwiZP9rFq+wxlZgz5EmoTzQlxkk0gDvZr06uKHZuTxoDbjzx1ehZvx0rtFx29vHFjrBzuT02k6z/vK9F1MW57bluy0PnCAg3/4lgS6wZbqjb8QLi5Ph83BLde+o9n2NPo4fT4nvBBgWxZsxbRbbkV9sOs/qz6OJIPguQ3TxVwfB8rAPnHfb98Hm+zjhh2O7K5hIRPIIuj6yv/0vWF0atC9gZWS4PkJDG9oQoS+0b7B2tN9qpq5l0EHslUsJtx+NbbE9nzCh9aK7TmxeZbuZAC2jcGyRUv3R7Hdkk2CkdXRk5qF9i73N0BZNJdxC/Z589I+fOxV85zHJmvcW5jjhG79H5Sar/MoBMwFrbVCF/CKKXYo9xxnM47JJeD7HaR1MjVaSeBshN+hPFl7YEg3LN5XjqmKENdDwyoO/ug7WodFWCxNp6SCWoTihPKZP0NKtwSljjvDa5Plcyh0bbbm3M1wODsiMZ+o/WohLetvyp3C5Uu4aqbqomWebiRa7keC4w7LLJDGRMVGvfrI+lvjZT6Tf6HtaSyIC7Y1+z7kR9xf7+3o2qECMQCQAn4lenLCm3lZoi11YGmLAhH1DQ/gRq1f2J9oFBiR2tDiJtCOHLvxurTwOJ1k2CTTy0doy5Z2+5KALugjIdGcRpDQthwFAsgix+0Jw1ydVbj/8RWMn69HzbCUjbyhtZmkjUmn7Tv8jyaD1qfy/zsA9/WY1tvGcqNCos9yoO6IYADbQ/qf6KdutRQjUgRk/SJz/tQJq7zdqjj1lSxLZhhE+z6iJP2KHAPXOnSX2eNPtMHMZuDqHJSNmEM5gulunPPd7G2Qnvqc2eSbat3CXt2k2QkpUTuhi0ChgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01BAknfx1vyCJir7bDMjHyjn",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT traffic_source, SAFE_DIVIDE(COUNT(DISTINCT IF(event_type = 'purchase', session_id, NULL)), COUNT(DISTINCT session_id)) AS conversion_rate FROM events GROUP BY traffic_source ORDER BY conversion_rate DESC",
+    "tables_used": [
+     "events"
+    ],
+    "reasoning": "Applies the glossary definition of conversion rate (sessions with a purchase event over all sessions) grouped by the session's traffic source."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 826
+  },
+  "cache_creation_input_tokens": 826,
+  "cache_read_input_tokens": 2884,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 371,
+  "output_tokens_details": {
+   "thinking_tokens": 121
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

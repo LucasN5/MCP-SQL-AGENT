@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHMhGh6qKcCkq2HxbLzd",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS7QYKEAgkGAI4AUIIdGhpbmtpbmcSDFcPIBxnyVQQtqJMKRoMGOgTQ3ot1Fs13kGVIjC9+qI7lrH9uIsb6V5WxCp0FtwNBbfcs/OKxWj5VF6ZZsVzCUInwqhH843KjJJThvkqigZNSPJyInr0tx9FXK7QKwJt5u57H6i0VABGwDh5ls+uSyd6U3EIx59SfTcRS/yLXV2YA49p+CJ50lPC9eqFBoPyyEH0HEW7aU7AkwfgcfJPXd8kC7uc005HSJq55hWG/XbWIHnncZcFZcCZTlI47Ueg4YgXyrA8WhG0ge1ggyAxW/eEBP5vzmEiOh9U4021NvZtYpE+UaQl4maPXsvvT5GaCN3/qV55LEkSMvmVNk/V73GiqTkmSXtWq+v9aM10tQtwkPJHAxi6HvAZc//k5HDnlo+eLAvygiBbuWJ5pbH7DdpHK0l+CegSbKqyk+RBh7HNFykKb32dEr6tj6IvYktKdvxlKOshIvhZJxpPImZpNfFaejSNPTNfEyjek0j9RnsACJFAyYGLrg5hdAU9Jxa0DltjZ+jE/h4MNCmc4sTxaOg1xNRaSNieT6Orv+JmCo1MOmX6/zMfWgGLN4M/eaqrFkSsq9+qdZnn7kK4/x80FSDbfefDnOISxF8GblvYLWDAKu52AWqzs+Op4ytjXckm2lH0LTNxhba81vv9VqcgF/qoF909ES5/P8fQGnGoarCuKl21dPfmPV/w3twhK7jVQAel/t3qlcO8BPo7DckMjzBMF8l/9V5E8QjXHU/athSImDF0iXFf27qiwvS3pjvCgSXgwxxucac8XIWDAtgT2qQOIff0B5N9VgZvJ/JK74eP7Dg4FtEvN8IVGl8fXyfnK9jldj0rp+HyABpGMp7iuxWSB73P3kaxN6L0SEIOQslDHz9tOY+DSZQnFaA7NXfeHXqueZz3gLIGXhAxVeomgRDt3CjH9T5Xids/KhHuhkczZabuyxN/P6pk7d//6RNHNtOVItMosycrHFC4qp3iqZ81Pw0b7UhmiwiyU7Cbq2PzKQa+tonJST9h6fUcg5qPpxqgio+mZhgYN0pjuyrpWYd0tOBhLeCh5X7Qn1WPg/6RUO8UV2cl3SSNVaGAUL9Y9Gfcef2f7HCsIHduv6FaBr7yB7lc7v52c6ITo7yqDacqvLzLS0H/Ptt8GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01HVnaHzeaKXDhZyMuSWyQmp",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01JD2JJSFnesVNsdC5dkJP58",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "receita"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 85
+  },
+  "cache_creation_input_tokens": 85,
+  "cache_read_input_tokens": 2097,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 153,
+  "output_tokens_details": {
+   "thinking_tokens": 76
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

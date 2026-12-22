@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiHMfNUZPDyBLEsNaJ8Mu",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"Os 5 países com mais clientes cadastrados são: 1º China com 705 clientes; 2º Estados Unidos (United States) com 454; 3º Brasil com 285; 4º Coreia do Sul (South Korea) com 107; 5º Alemanha (Germany) com 89.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"country\",\"y\":\"total_clientes\",\"title\":\"Top 5 países por número de clientes cadastrados\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 258
+  },
+  "cache_creation_input_tokens": 258,
+  "cache_read_input_tokens": 3506,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 158,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiHMhsVsRmxk6czrFiTLG",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSrAcKEAgkGAI4AUIIdGhpbmtpbmcSDLost+jqAJ78KtqEbxoMgu1bcsfh2kVXHDIOIjA0CJdSgQ1NhkOUZJsMWhynDPATEn69l2V+yR7SbWhQKy5IIjlKbuHKKT0RaTbgB0AqyQaJn3KZNBVGDw0BiryIr3aK5eA4CFwCwk76OvwD9T/cB37y3TPm61DZX/e8+YmG0p7Ywx7B/wHuy6qGCfUui58aXA/bJcr6TosbVyxdzZVO5G916aA/y/Tlwq+vzit75f3mvA0COCX93i4s0gQ0ECjK4Yl5Mws4efH557Vv+F16PR1WyTCyXhtceV/ZS8BaUZLT/FihAsFAWg37OZLS7RPb7oVxv/R4Zjcb5tcdM5FwjRA01bTGLmUmGAnYy9MqGNLAcuD7HG286k/vBlF/wSsPkV3oBbEo8QXl6hsmd4Q5li1mcmEoqjhZ5ptQTBRdMS4N1w4kF5lF/6N8gxxlp9ExYnGIOsEzkdUp+FQs78WNGjvHvHsVDFOCRLZXBftjZzMQdqkCAen3vLIEXK38uIoKWHFUzVYqUU9adXZemqmfYJnFRIofak9ple3F7ItOdwEzgyiy8a7n0t64flv1nFPchR2xE7fx2MDNa/0mjZVeDzAwOY2hbt9bm2dIZq5xWhfmfiGTF8cZd7C02yxA0Dqyudf2Lwhly7TocEBsTUFSNsXblYEmPtVLjBRjP0Vp6AUNvpd3/nlV2Qa2g4vZ6A9/fuAj7mz771LdBTZZAK4q0zWf7hU2mvJtcRv2xbnuJ0qOL50igiWdSAesWujz3bG2L/zpC/+VemqSOkFAW3fyZrFSQSTSFihgCchcFSD8XEi2L14apgeh/nKtMrHyYvCrUt0Vae6DsszRJ2LVgCbXbz6ZtbNicFwGKb2LBih1TkygHNRAzf/itt6Jiylgea1aHA+Ws2Tso7Hf6LuiNJ6d8BZ6sc3UFbocXG3c4G9167yIVbRC8PLpIBHviyYhlm7YWVHLKOUEb8k0ljUmDJ/9yyhp8DZIQ0NqC64Ny0s949K345ZxmjbMFVzh8xic5EMsccCUdZDOucYhtH02Dj9ij1smXwu0dZSCAP28cY4etvDMfBgbvj77OBrqqPxQG/I6Bg1JLvMKKc0iRYERUSm4mK34S+4o/Z2Dc5MjB80wsmZ2EdzItMNsOSjeQse297OeCrV5ZnVPMmLaUlJ96rvETnIjHXpoIDcwCutWrNQeZg4Aa2zfh/FbK1jl8sWzgDRTte/TSR8gduuFGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01UCZ2auZGMoyyBm5SUMNTCh",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT u.traffic_source, SAFE_DIVIDE(SUM(oi.sale_price), COUNT(DISTINCT oi.order_id)) AS average_order_value FROM order_items oi JOIN users u ON oi.user_id = u.id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY u.traffic_source ORDER BY average_order_value DESC",
+    "tables_used": [
+     "order_items",
+     "users"
+    ],
+    "reasoning": "Apply the glossary definition of ticket médio (revenue divided by distinct orders, excluding cancelled and returned) and group by the customer's traffic source from the users table."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1110
+  },
+  "cache_creation_input_tokens": 1110,
+  "cache_read_input_tokens": 2917,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 380,
+  "output_tokens_details": {
+   "thinking_tokens": 80
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

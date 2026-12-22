@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiHMdtDukLuzVcJw9rNqR",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"A receita por categoria de produto (soma de sale_price, excluindo itens cancelados ou devolvidos) está abaixo. As 20 categorias mais relevantes somam os valores listados; a consulta retornou 26 categorias no total, e as 6 menores não aparecem nesta resposta. As principais são: Outerwear & Coats com R$ 20.243,76; Jeans com R$ 17.089,14; Sweaters com R$ 11.537,23; Suits & Sport Coats com R$ 10.544,33; Fashion Hoodies & Sweatshirts com R$ 9.684,39; Accessories com R$ 8.834,27; Shorts com R$ 8.283,38; Swim com R$ 8.113,24; Intimates com R$ 7.398,11; Sleep & Lounge com R$ 7.221,30; Active com R$ 7.091,31; Pants com R$ 6.736,44; Tops & Tees com R$ 6.063,21; Dresses com R$ 5.715,52; Blazers & Jackets com R$ 4.028,49; Maternity com R$ 3.825,61; Underwear com R$ 3.172,99; Plus com R$ 2.503,77; Pants & Capris com R$ 2.499,16; e Suits com R$ 2.356,63.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"category\",\"y\":\"receita\",\"title\":\"Receita por categoria de produto\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 574
+  },
+  "cache_creation_input_tokens": 574,
+  "cache_read_input_tokens": 4372,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 490,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

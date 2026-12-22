@@ -1,0 +1,59 @@
+{
+ "id": "msg_011CiHGMNm6K5ZAvqgUXo1CD",
+ "container": null,
+ "content": [
+  {
+   "id": "toolu_01Ww7JWXSCouK1Dj5hLqzvda",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "idade média"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01TqDbEMmjgQ1Q7cw5DTCMNR",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT ROUND(AVG(u.age), 2) AS idade_media, COUNT(*) AS clientes FROM users u WHERE u.id IN (SELECT DISTINCT user_id FROM orders WHERE user_id IS NOT NULL) AND u.age IS NOT NULL",
+    "tables_used": [
+     "users",
+     "orders"
+    ],
+    "reasoning": "Average age over distinct users having at least one order of any status, using a semi-join so each customer counts once."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1974
+  },
+  "cache_creation_input_tokens": 1974,
+  "cache_read_input_tokens": 2166,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 283,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

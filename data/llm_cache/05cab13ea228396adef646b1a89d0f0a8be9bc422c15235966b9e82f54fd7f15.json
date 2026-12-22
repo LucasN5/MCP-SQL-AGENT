@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiHMexpm5HBVcABiPy4nF",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSsgYKEAgkGAI4AUIIdGhpbmtpbmcSDPpw+GU+Fob13Ud4XRoMQaJ96e0HdG1ZmyfXIjD8IwTQBd3qAde/GDZ8MOq2XJTHIK9o37SITjrWKo3lq7tvjbOolQOqefr51Ce/phYqzwXGGQjhJCvd8pE8XpbVJYW8HiAE3aQJUVlYqwosBYXqwVLD3eXbx+Ah18avAk2ojCJ1C78KEtOtP4NHSzi34Sec+sVg3ONOS6Sx2pzrDkJ19RcactxZPA9VI31cFrHZsoG8cHS2RqYeRZV587tsUpvLhZ1blMobmWh++9w3HCrUt5sd5uFCOhmj/f1dD4Q+BYNjvyzNvkOyA72PF0F3TCLNo8tM7gY7N/DB1fblS8cibcv/qiPvltxAZuQYjlFoTHA96VPlmXMHdDD6DcYT2iLiUzQYtwNEvvB2YQJ/E0Top/JxQ6RWfkzLy+3yzFEeogEUuCzWMGZEwcOjTrr4IwKh/75aUxeGuvbUoDg8JN79dNdsaRFqiej1POORkqbeJCvh9ubBOHW2uO/0+CqLVrzFUonz46qLwX6A7BYy0OFZYq7VFr10zIcoe7KUtVPeN8FLvi1dLMCwPeyv7UFM3u8q38P6LQbJiti5F4eYABBXzttT7Q2HqOdl4Y9gT66QLYb8bZwRLh+4/VBySNH6IjdL17jEerRHX0lLPkgHIeSTG4xRq+kUL+W6/pCq7eJwm4NfbIdikS/MuVXCcUt+5E/zCkdlUJbgqPbnGhs6UkJ016Uxiw9zFOLvWlrO70l/tAEKV2egtAY06obsT+pmusfvpXdBvzXgn14yh6l6eGUHEHUUecqhVvKSZpSC2fRsFvEMxwPVmqezk1Q9N8SYAVik+nZPyEMZkfOvWx+n+V2uNdh7vFfFsGgoGUvPd0DnoHm/weM2RrwLsFajjXSb0rTohDYOcUbFzPneOljOk1D8o9beWmfOpKrVFfpz84ct3D9JSueWDFIqXuuvQJvc8TMFbFI31sxY5McqunpFfY7u2TnHaBHu1POyU8NFCyKrdiOMtRpziDNV0Y+3FXupQUXyVQPwvzPEliI7pbD2m5bgQbUODmpxHyUy5kMwskF24BgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01B2GWfQ3o7MDSACt7YqTe65",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT dc.name AS centro_distribuicao, COUNT(p.id) AS quantidade_produtos FROM products p JOIN distribution_centers dc ON p.distribution_center_id = dc.id GROUP BY dc.name ORDER BY quantidade_produtos DESC LIMIT 3",
+    "tables_used": [
+     "products",
+     "distribution_centers"
+    ],
+    "reasoning": "Contar produtos do catálogo por centro de distribuição, unindo products ao nome do centro, e pegar os 3 maiores."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 2062
+  },
+  "cache_creation_input_tokens": 2062,
+  "cache_read_input_tokens": 2664,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 282,
+  "output_tokens_details": {
+   "thinking_tokens": 27
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

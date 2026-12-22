@@ -1,4 +1,4 @@
-# Status do projeto: Fase 3, baseline medido
+# Status do projeto: Fase 3, baseline e primeiro ajuste de prompt medidos
 
 Atualizado em 22/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
 do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `main`.
@@ -6,10 +6,10 @@ do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `mai
 ## Onde estamos
 
 Fases 0, 1 e 2 concluídas. Fase 3: golden dataset, `evals/run.py` e baseline no DuckDB
-prontos. Próximo passo: decidir com o usuário se as colunas a mais são corrigidas no prompt.
+prontos, e um ajuste de prompt medido contra ele (acerto estrito 0,73 → 0,90).
 
-- Gasto na API Anthropic: **US$ 0,0197 de US$ 1,50** (smoke test da Fase 2, amostra e
-  baseline da Fase 3).
+- Gasto na API Anthropic: **US$ 0,0582 de US$ 1,50** (smoke test da Fase 2; amostra,
+  baseline e duas rodadas de ajuste da Fase 3).
 - BigQuery: ~513 MB processados em dezembro/2026, de 100 GB. Tudo em
   `data/cost_ledger.jsonl` (commitado, como no Projeto 1).
 - Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests evals`,
@@ -35,8 +35,27 @@ prontos. Próximo passo: decidir com o usuário se as colunas a mais são corrig
   o próprio filtro). Nenhuma veio de join, glossário ou filtro de status errado.
 - Fragilidade vista: "do Brasil" virou `LOWER(country) LIKE '%bra%'` em vez de `= 'Brasil'`.
   Dá o valor certo nestes dados.
-- Uma suíte sem cache custa cerca de US$ 0,0184; cabem 80 no que resta do orçamento.
+- Uma suíte sem cache custa cerca de US$ 0,019; cabem 76 no que resta do orçamento.
 - O golden dataset ainda não rodou no BigQuery.
+
+**Ajuste de prompt** (22/12/2026), uma rodada de 30 perguntas por versão:
+
+| Métrica | Baseline | v1 | v2 (atual) |
+|---|---|---|---|
+| `execution_accuracy` (estrita) | 0,73 | 0,90 | **0,90** (27/30) |
+| `execution_accuracy_extra_columns` | 1,00 | 0,97 | **1,00** (30/30) |
+| Tool calls por pergunta | 3,43 | 3,77 | 3,67 |
+| Latência média | 4,7 s | 4,9 s | 4,7 s |
+| Custo por pergunta | US$ 0,00061 | US$ 0,00065 | US$ 0,00063 |
+
+- **v1** (`...-763e20caeaf3.json`): retornar só o que foi pedido; filtrar texto com `=` e o valor
+  exato, sem `LIKE` parcial. Efeito colateral: o crescimento de 2025 sobre 2024 passou a ser
+  calculado pelo modelo no texto, não no SQL.
+- **v2** (`...-8462dc2bea2a.json`): v1 + crescimento, razão e percentual calculados no SQL.
+- Restam 3 falhas estritas, todas com o valor certo e colunas a mais: clientes do Brasil, idade
+  média e crescimento 2025/2024 (esta era exata no baseline).
+- O prompt foi ajustado olhando as mesmas 30 perguntas que o medem: o ganho em perguntas novas
+  pode ser menor.
 
 | Arquivo | Conteúdo |
 |---|---|

@@ -1,0 +1,46 @@
+{
+ "id": "msg_011CiHMczoGPWqBhZsvwsf9h",
+ "container": null,
+ "content": [
+  {
+   "id": "toolu_01TTvmWYqeXUaeZ1rmv2eKVw",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT COUNT(DISTINCT user_id) AS active_customers FROM orders WHERE status != 'Cancelled' AND created_at >= TIMESTAMP_SUB((SELECT MAX(created_at) FROM orders), INTERVAL 90 DAY)",
+    "tables_used": [
+     "orders"
+    ],
+    "reasoning": "Applies the glossary definition of active customer: distinct users with a non-cancelled order in the 90 days before the latest order in the warehouse."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 781
+  },
+  "cache_creation_input_tokens": 781,
+  "cache_read_input_tokens": 2181,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 238,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

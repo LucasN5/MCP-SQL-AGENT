@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiHMk9Kvg8Z9nk8LESZsX",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQStQYKEAgkGAI4AUIIdGhpbmtpbmcSDJh1/2WlqkzMrYsiAhoMEXkIqQJLTCdo0vaKIjCxf7kuKpgDLVEHR3J12TyG2sw76GY8QR50SRpVKWuifev400TydzC53qIO2v5lFisq0gWKXRcuf5foP2C/vjOXlWsPhXL1wrFyVix7hyZHppgS9Z9JMY0U2RbjRiyyKASQK2ekGz3Lz2BEW9PjVFeIWvYObPClrfqw3TMZe18D4d5mpmtP4RzQH/+F+8g4Y9GaVFXyZU+O8efuHChS7qT/LOeHhlnUxfdfQEYYNnhOJDIlIE8Aw6hVOh0UBFzx1y0MNVAklEXkrMzgcvsThymgxfiJj6LEwV1MeUBjyVjQdYX218QZHJgJVRbq+SI05OI1wClQDAndhWz0kM2psPgL1qUgFCAhiBMXquRFUHWu7YNdWmWxvacR0ej6ANlX5un60cN0WMCiNStJf2LzKsFTPxK22AZpjn6hUTRTI2JoEujqrpwcfkruWPA1n7P1P5IdLlzk3Lxy+KK0XVzDmqOHMVq1iGS/C67xOu9b4impIu5Jlk1UU8vBSFReIaGh69yWn7xTOb4601zxTDGeQWnOvmRP6qil3RxhE8xdhz5Cr9ri2vaJYjvaEbBTglfa1OCM1ihFAVTM1Vmm20a1DkfdONGqQYCLxOaGGKSHF2KjP2MSPCLGm8yYIApXGdiN3EfG+5YO8FJ+U/4dGG0Z52x4sVwys3BcrMhgX1yd5NV22k1GR7SIw1pmR6sem5IGFHIilP/EoqAUKnd6LBlPV/jb183URPzs/OopFeGhVZHE4h3WiewZ7b8tAs7KKD9rkPGusIPf0CO33xkyvXIMIg5IU8wD0K9mh68Bmx0GBqJ6yEiLhNkwv7gpY9Hfc+EtnV4lOkv5r9ewg5lWdmnFp/OLzoN7cgasmp3NHcbQ0cQyApZZxhtLonzPj4gC+qN02K8WVPre18gh8W/n9nsoIQYJ0+fNm6qODwG+lg+zXxgofnK7A6wH43GL2IGU1g5DBhJCWs94bncBN+TR5HWfPkEo07Zptxs45OI4lGiCDX9Rd8fMwCYfePpC6MoESag8oEdmipfDaRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01USu7JHshNyJGBVyjfxdSrd",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT COUNT(*) AS produtos_sem_pedidos FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.id)",
+    "tables_used": [
+     "products",
+     "order_items"
+    ],
+    "reasoning": "Conta produtos do catálogo sem nenhum item de pedido associado, sem filtrar por status."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1458
+  },
+  "cache_creation_input_tokens": 1458,
+  "cache_read_input_tokens": 2643,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 239,
+  "output_tokens_details": {
+   "thinking_tokens": 30
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

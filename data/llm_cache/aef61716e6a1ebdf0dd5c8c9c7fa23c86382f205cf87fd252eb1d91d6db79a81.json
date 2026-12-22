@@ -1,0 +1,45 @@
+{
+ "id": "msg_011CiHGDgTVAMSbFRzzFUivo",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSvgYKEAgkGAI4AUIIdGhpbmtpbmcSDPDpE+zk2v3Sq/fWgBoMlYWByoUYw9lC2TzoIjB+6RuoDZOmgjeCWBaw6hBjGK2xE5GJfJ3cic3lIAFrNeMS35jDVFg8p6kSZwDEHooq2wW5G2UJuc8PtqcKdxyS4QoWiarEIuxArcE6tBIbwiDIleZly3JjrOapj24kvEfMGvCYbtvwFbA7idlJVa4RSH1UWZIA0UnfQ9kz/McVcc6v9zOLxZH/tXuCP8KiFF8P32ToecagWPpcjygrL9S79h75gkFNpO4QTjwjQ/opyOlpvtL84OBQbnnRcm/enAezoIJHSDIalftcO08BYlXftKqM4c4Qml+7DJTBmA4S/PxqANZrY6BBbk+9Es0vRZbl3qPx2/pPWCBDYK1JXf8RKjeIGGYkzj0U2y5+p8+x2xJ918IWgIhdMIFEKrd63c6H4t6hYlQavAVq+JDX6nIOFAINzkb7QytTDpCPO4z0eUuhL0Yl6Oxeqo4nzctyYd38aI+tIS8ktm9zIOu9J03GMMtbtvwKbzyaNXuX3FJ44gpIiX5Fffe2Wi6KjhFcmLlv4bhuXe6BmggVue6IkwLEbo7inj4YDm7jubrp5HM9IRjfcNA5+xi5q/YuiJW754G2kfb2mIBiWOOWNVNBxmg6u5n3eMh4Z72Azig/tZq/tBaA0zwRjg3vuDCQPTWrHq+2hsOIw6Zs15czIgqK8Xegbja9jSUQqftXoZIG1CLa5H5QwzkLtM9yJaf7CSzPAPORafHicI9e6fG/dEdrEAi8+IMq7DobexEzniTHLU2LPF1LsMMcfScOF4IvYLAPpwdv4xzElY6+rJqddcd8RvuSg8qlSv7rmX55u07FGolUUriV8X9F28COdvdkBH78YLTiJjesOH0Tj02G2NptCgOr6NK4hw+LiPP97Z2TJHec9ekEO7bkKadnqfhKP4xvdxPknlQv857WBi926EkzW/ATEvqzPH6+5LuUVHa7UHItGivbuLHdzF4o9Ww0a2AjlicsG4Vcj8+v4/PGsT2IhOKvi5VOGSOa3YKj5PiJ0UO+Eg0I4ijiLbnSqCF1XBEvLhE7p2J7ZqAuIW9kPuDyfRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_016FLonvonExsNqv6gF2RGL3",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 93
+  },
+  "cache_creation_input_tokens": 93,
+  "cache_read_input_tokens": 2047,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 91,
+  "output_tokens_details": {
+   "thinking_tokens": 63
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

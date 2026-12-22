@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHGF6shCC4vBW4b2hjcX",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQStAcKEAgkGAI4AUIIdGhpbmtpbmcSDN/2R872hqjCOyhHPxoMP7UYgmF4i9Y391MSIjDLuEqBbfFbLfrn6D5kFAKz0npAreWjOBrpNroXElbKBgK+oIlBbHbcat7yeF4gWjgq0QahXjaMhAqbj3vHqGVp60Zy3rcCcln4qEQma2fe+4G8K0+BNSEWgvWImeSWuspwo2QAA0fqphL0pxG6O2QvW6s2+blwUee6l7pg/980OqrQnbQFs6nqO4grmNg5+oFAjNFYYBBiiA2iAG64ANkujgR5UW7QK4uwJGUCxP/3ZiePAmBI/bTBz8Yb1oH9KkRzREmkqPJzjmw34bmJGKDIUvBR6eh/QUMtZfNytzWFUFOfIIgiwDzpX/usfi2rJBrE6DM582RabPoREWZBBDhonpRTbhghZkAA9SZ65aCb7yzfAbfprKzK63QmIcDGtqynjABQ49XuJ3ElKC6oGe57rKFmB3/zHFkvIG1HKO+2KNtCP89H0KhvAUacgt65i4HxordZEzQ0qRVso0URK6qOpTooslMp72fHLclZICzOGcjHzEZEVMVNauAsnOQIkHXX1g+PG1U3qhdhOPdB8ZGsyVkrs5gRhbS6TdNgQErDVMMsvJaOUlXXXSabIyuPDyVcr0TdmFvoboCMgUCKRRLoOsnlAqvN5mQr+blZyPiLMfmoZGUx3+t9m1SNEz5EObA9sx83LCxAV4Bwd2CYQfLhbaYteOb4KUQ0ZRWmzdZbRGLbPzviJbajfUPRb7XIdfJ/U5KLHMUF8h/n/V+e01dJGsM7c8vQETiBUtP7LkvF61D7biOC8mCr18RD+DHy3d2nuKGcqLJxiBYcN1iN+JJmoeFeHwEG3Cjf7eqByO+9sGS62TSI9eP0BYAi2/2IkM0ui8Y9o0XQrynXluWz62OGFQUPAZU1AepxUHRey33XFS/vPXaB3cIaLOZy8vjE0fy5vKhVWNOtAjNfN08lWrLCyd71lge/CZZ0QOLIeTZD1wAWoLK82wAvVBFdtlHK5OD0MgWuc7ttXn/s0Xa3KfpmD2AhElBheYUJnxOBXkco59gu0GFfxZndNV1r7wZQkZQ80DnkvbcNREsAlvJ8ixwCv/YLwAB0hcIw19gnpLE5L0x+TAj2yDoUsutIbk9Uew+xt6odQxfpJuFS8ytL99nBeGFcjBcTlStDBGJ/TW4HWxNyIx3DD8DK/N4hn6pnv8pb8LzM40HDa08hxgBiI20GvmS1/RzdgAwIglI+juiPYujE8VkYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_016DoJFmpzcRHsbvvHo7nEYJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "ticket médio"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_019ypD6ocgkxikMmuag7KacV",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 86
+  },
+  "cache_creation_input_tokens": 86,
+  "cache_read_input_tokens": 2047,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 178,
+  "output_tokens_details": {
+   "thinking_tokens": 98
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

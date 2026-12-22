@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHGFPhyFihsCds7Zkcxb",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS8gYKEAgkGAI4AUIIdGhpbmtpbmcSDEi9jeXs6c/4U7CYFhoMCAdzO85nqcFOrDQsIjA0GtMzaFIsi1zUrL6uw92D2SCznwRN0h6p5VPlCAAyIZmH80Souo8lTlnZtqmQQp8qjwbIzH5CvMBphmnMina/L/Yx7FTbgDjTH36CF5MfzmVwMlAjOsNkrRi82OPAR+tqX/0kV5xR5WU2BaMUpJ5DU8Q9HZq09/vIhqAy1oLBG5Hk9XvpfSY1naFd6MG3LsXuLBCbUwGRz5tbrQU1glJdhSFbu/3UzM51Yymz1qbqJID+215CrwD9bE0z9mIySH/r6r6dz+zHlO7rwkj2UuuRi6bgkGWFL+MrEkXiYpJM4PZZwXUxcaxckMS4rNuU1SzuxV0sDdYo9+mypdCYA6/k3sdQJhIFoIL84v4tNL4nNW1KFsX0ThG/H/EnK7siKReHctZGXunT25N0RGglvNvim6m/m6G3EmtP3U8PAU4qzjP+xDGfwShILSz1u/lKUw4vaK+chIdTtcVOzGXtqhPCnohExwzrzWsDpHaAJj1IwTO/je8OAwU1IEoYsRdbIfN92o1lEI55Kbpm+qd6gCNKIz+u9jxpDHIdhOjHp7HM/5fmlR10tQn3sPt8fW+nj55BlrfDtY9nwckHJAMeKUGa5QufVt4NAJT8TuYUqgU8oRVcCZS3K8LiV6LUMs0bBX53Bxa0Lbno42lbiNhNlGPn9c9aSRFhjARnaYcjMX9Abl11+h2MIYy6HqDuO9sV/mgdYZpqDUQxSzVIClHcNBWSi9NSGXWlDgCjhob9P+3pCS2L00sRnWp/35QeRm9CuwDOdMBAXy9JL4METoG1+O68QHgggIuWZWZ1Tv8/PWhGdbF71saS02hQVq+TrDDk6WL21h8g98DCP41NNOtXJW1uCn9uBO6eKzxCeTh2Iid4Eurx6lQH/kcpU/maujQhLU6EL5CUk3JmNBhZ0OLU40plyV3mL/BcYw+uEgXF5MTcRDK6RftbQ0Rl1gkvb5yKyaScIgpNuwgixdrgG22AQEWHUN3rWWVJPsAyXhCZhe+gaf1Ib6RXgvwZA2R7nQSOgf1QcYOqR0orWncsKanLWiWGW3YD8488M8u4TGBOk7W048B1mMDHxTVKz7qcnaqLvlMu4ZWXDPHqW85wyF2mSzkzYEAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01V2eB7AZvEbLDm6UvVdgLFe",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "taxa de devolução"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01WEyeG6r1znfFGxHe7upKGm",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 97
+  },
+  "cache_creation_input_tokens": 97,
+  "cache_read_input_tokens": 2047,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 157,
+  "output_tokens_details": {
+   "thinking_tokens": 75
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

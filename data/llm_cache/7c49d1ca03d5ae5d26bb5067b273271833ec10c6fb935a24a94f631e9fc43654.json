@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiHMdLEouM1nMTmoWBvoj",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSuAcKEAgkGAI4AUIIdGhpbmtpbmcSDLaefkjgtGnyvucE3BoM3T41bFydb4UBMCE/IjBRppVuaWUURedWJiizUe3P1BEc7LiGtP5uz9P67fRNDbJBtUUAGdDDWE+SnurgD0oq1QbnVPQPiMmZkgB4KD6+2A5wth/yXvc5YPA4TB6B5aMH3c68el0oLtlntnasvQzr45p7CA3DQ6hTrRRSmUGQfncKiCSw7U7Itwp4EQTPQMidUI72RsberXNVjh7vBgjATcXD9PaqNp/+2GKhVemySeFBg2ZyEKqS3Shf+n2EYAXKBRzdTzi+CeBC3EDgdbr+ZyUTOPw8k8V9f2y5KXAup4eRDVk7XXTPvK6ac8fN2dPlQMicubq7M6gS0ZktCfSgxNNkrBMSBjEegZn+Ps/kP3VTxqveGlZDE5vsF72PSph8WQyLP0FBANnY7i6Ss90xbUreYmPKCoYbNzxRJZ4lltf/bAUur0Eu7UL4D7fRTajmH119ZLUoj3nKw3fTVhRl9+XNTr64tcczKZeRVqfzdenpn4szLqa+n2vWkmpkpWtbOEc6dSQwCs5vcomYLgBUWOOYAoIhWxsNVl676+Q+6W2pfPkum7LxkZfG2VWXf9QxnJf2Nzc7v6XiiphluRNqif1CVMJBOjPP/ed7zXytUMIkbv+tPN0a6nbbsbC3Q4xE3vGGSbkQgHdPWNjaNBydNdjXo6nHq6KDKCbioF+PHHucsuL0nDGsxjog/2ZSrc+Da5ky5q0uXV8cv5DMjzONsflS31pgaWbcHSU8JADFWtXf8oElvtZnKu4GJAAqI2VTgN3MiK9LABA6lljgaHNKaZCXKCvIlkikaLo/s0zZx/Aau6jEYirNasAWcKlzqtg9S2gUbDmSegjT8cFvwlb6XGEgbdE5P6+/c9GyZd7ROtOH3aMxRgIANhBxHQvcvHQJIDg2AT4ckfZ6bB9PaFRavDfE95K/fSYQJMURxTQoDEtyx+K53rwMYPoGvPEqcGrSs2vv+b+tmOTjWvriZntPWkmW5vg3rjVAe3RWuFWr6Of6BjqOJiHWempKKa3BV5+17aRZ0g2brH6IyPeCPQbMMB1SM2CGb/y4ThcyrzmPhiHpcSfsl3HMxsvlNrc2IFtCJsbi9UB5wNR9elFwhc865ysAd3SbjvfY86wN7qTBJQrsCdYFuOEOKc2q6udd4izDIaY+N43dKh8SstLfXV2RQRd4Zn6JqKRukHRW8YB/pzJz2Vd/etfVbiTJRGUXIyZqPXpO1KOdGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01DSavq4VRDs99ULyAJurqS2",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT traffic_source, SAFE_DIVIDE(COUNT(DISTINCT IF(event_type = 'purchase', session_id, NULL)), COUNT(DISTINCT session_id)) AS taxa_conversao FROM events GROUP BY traffic_source ORDER BY taxa_conversao DESC",
+    "tables_used": [
+     "events"
+    ],
+    "reasoning": "Applies the glossary definition of conversion rate (sessions with at least one purchase over all sessions), grouped by the session's traffic source."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 826
+  },
+  "cache_creation_input_tokens": 826,
+  "cache_read_input_tokens": 2885,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 339,
+  "output_tokens_details": {
+   "thinking_tokens": 86
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

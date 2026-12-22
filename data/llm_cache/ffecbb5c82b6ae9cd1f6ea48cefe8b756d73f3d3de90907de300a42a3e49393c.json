@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiHGGemcWnsWxgQAtqXyx",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSkAcKEAgkGAI4AUIIdGhpbmtpbmcSDNPVy1o1q3fQ1iBd7BoMDytcVDZJobriCFqVIjCzczsB4KOJLkZebi3HRC8vMQisCGo/bd9aDA1OaCCLDQLKgXFdWiU7kETX+IDuT2wqrQa9NnPfMBbttZfmTV2DrEWFn5KF7o+DrBDnxDqw0G1X+3YG62Yp9aH1JS0sDTpLoB/Q9MDErZviQyP+tGTOUBpGEPKssG0RTgOur6PnB5dtiFK709vSumXbdfPM6N7ZlmlCWTIRAbb9ibSAldt2k8v4ow00BLdpxxKMRLb8rmoLyotNqZ+OUtINeomM9zdyBs2ur2NR/F4Zw46qCZDJXc/hqaHFe/VegOT+M2Ljr52Qcb+BsY7+9YwhEbp6NGWqVM58UfdaY+SPLvNa8RAZG+3baE3HYDLzC9QKI/x3zXxiTQ9LvwTSMsg6CYgtFhqfPBac01cdVabk5GgGFlnrwE7icJ0HCmCJ71KqTUplqWvdbV8onRwcEkQ11LeyJY9bFnVoXUVG3XJ6SK9hbw+RmgFSq05XwypumvQu8XU7/fDsI/B+rYkgU3zumhyhPKDBeK/tEklfZucSwx4AI6RruNvPBdhfH9ekap0GJrcPy6IbgEG3ZbJciVgKOajVY+u4qzGRTseeAIA84fK0kha0aCEC7obYwOcPxKki9iEl92BgQruM0PU+sJRkU3Fm6R0SrILNBJdILUPbjASYl6RZG3L9XCjWlYCj4YkvD0UhmEZiqQF4Zv6ZhwJ2o3vzSgLvZpC1J9uS6nKyloZ4WRqAPQqk7llAvHySapj7rg6+1wi+vPIWGofITLI+cZtzURMVI5cl3r1r3n7l8uJMcNUDTY7GC3QU4TSUPBRTVzWgVixRWzCUqSZVeVVf7yhkeR2PdxBgmQsAhL1AQVrU/a2EOMl4r5K2CfZIYtronSYDpjsAhwwKKF/Fq/ghykMuebO/pDnZswwTkEUhvDpVbGO4pqTiDfW1Via3KD1D1zHVxxJ7Oj98prcmBvyOPwzCi5/3r46b37iaSPhlxbMo36IyjkfzJqIRe1csPSKvbqwl9i3fz0tmpw2yg4VDaP06ZDPZJR/UtrCT/KIw73HSBfJHBxk3kcJg7+bUf/bcvE8NHIWo+woxb0oNHCYdSWdwxnR4+N6HfblRP+d9ValoUjlCgZDsZqiVkZGHHUvwCZodfMHG0B0D8vHbiNiN7FjvNXgYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0135gWJyiB8nYrVU5hVrASrm",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01UNZ454rpgqT6n7Z23NMfRL",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "receita"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 88
+  },
+  "cache_creation_input_tokens": 88,
+  "cache_read_input_tokens": 2047,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 164,
+  "output_tokens_details": {
+   "thinking_tokens": 87
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

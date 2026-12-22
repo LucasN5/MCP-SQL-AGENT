@@ -1,0 +1,46 @@
+{
+ "id": "msg_011CiHGENme6ShWvMxKsmN8p",
+ "container": null,
+ "content": [
+  {
+   "id": "toolu_01Gvqwj2hKnxN7d697DtKhX8",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT browser, COUNT(DISTINCT session_id) AS sessoes_distintas FROM events GROUP BY browser ORDER BY sessoes_distintas DESC",
+    "tables_used": [
+     "events"
+    ],
+    "reasoning": "Count distinct session_id per browser from the events table, which holds browser and session per event."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 826
+  },
+  "cache_creation_input_tokens": 826,
+  "cache_read_input_tokens": 2621,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 184,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "msg_011CiHMao3nDfcMt6tpDf4GP",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQS0QYKEAgkGAI4AUIIdGhpbmtpbmcSDLS2E13Eqv3ba/f0sBoMEGAxkjDwgXpmFsvpIjDLO/I+DO2u77jrWzXEhlf7JFA97FgHLGwxVOJZrssdmukJ+MPgn0Zu2V/PdKQ3Q+cq7gW0wh+KoTu3qNqPmyEs0j/J7Vxl5D076tVew4es9YLRyJkPfcRjsv/ZZ+Ee4IWXOUQaPW5zpE3PWYKtoRqGTd5IVtGktCGPBWu+7m4XDin0vAfxlyLZyh/ak1xHXH94W6xPSESVWBKI7pd+Jgk8oNUXTjoiECFAmlxN8q0WnRefaMdhQL1IZCSSWAbbaxejgy1QsRFzrg8mHiw/BvGrrL7eXhZHSXR3h/b41ins6G9XAqwtbNH+lbINOx8EX/NM+eQgK71yE1Gu0xpw26wh/ziQzVWibfQLhhW/zJUnCJrkNoo98W5NyZ8TOLNiart9ZLRam0C8a7Y90NJzF9+WJoe8N7isavIJ5JaRIMDy3qM0TT914dNY/kXm54XZzxNPXSkBMZOk6PtgAwTPBmzD10E6Q535rBqFSIr+gaQEAcYLrkDdxUx/tEKxiz+xp30UE/Ah2lFU8Ivd9/wXa/YiLk2rbfb9vLBl9rHzXLemr+GYLcTx96Ndyds6gu0dKlXi54maenJyarWNkAWJj/UobE27J6gwLEUej/parRsHw7oE2U5I1mcTwKIkI7jx5uieiTYK8CzvKWBZuWh8UDV2N+nNEVpgZHV9zgVLnsMsvM2vQboQwh+Ml9LrqXHANy/c1u0hET/UTXPv7dNxkXba1lF0D0EsUyb5hu/7UnGH0S++MX3frxDptWb1nRbMoeRLlLUNqoqPSZbloCKLBEmEVqYLBB3We3c+5BvAdxhNJi03MNjiND6yD22pLcAHAWMCZmwXVJDnohBCn3m5ildVMOI4zBhkjxhsSg4Ta3f8KI8/H121sjvfMMTxOjEYQusPhIQgfwy7W0xZh54LBXRkzx3rZsvhqWHoiSjPGJdxrCsxQHiEJo12lOfJGyW5BbO2h4eWFRyBG4edpOy7ns82uqSmhG5+Eq87cm6Fg+0TQ4Hc6foQIM7P2qMqsECIZc9hC1G+d7lCvviORIwhuI/bXLl+ghnmJOYOjqjDr62b7CEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01SXjMxMMohpRi3kiTtwU7xJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 93
+  },
+  "cache_creation_input_tokens": 93,
+  "cache_read_input_tokens": 2097,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 95,
+  "output_tokens_details": {
+   "thinking_tokens": 67
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

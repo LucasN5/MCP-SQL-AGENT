@@ -1,0 +1,47 @@
+{
+ "id": "msg_011CiHMgCVZVeWd4ff6bxjDS",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSnQYKEAgkGAI4AUIIdGhpbmtpbmcSDDJj/GrTtufGELaqoRoMJNA+79oblP78eowpIjAOyGjcZy35jkE3i1Ap0eMeYxOIvrHlMObDIV1yzEVTxFqDvn2Ht8fMtovTuW383rcqugXaaJyumM4lK680C8moq883tcVE2/k3HfrU//SE5ZFvPMZUeOy9tJV+6wfzArOkFcHd9gWf6Y/pbZ47ePQOEy11cWSzbnm4EeYK4c7q6G8dmO4MA6PXH2N8298svHoRTvVxBzn9/FrLfbOMZnqd53snmUUlqMl7e/5OzKN903yWu1VnevP0Q82YZGlNp/jb1Jm32Oyw/SASmZnoUn8bU658oYxt6DrIzH8MFJWcZRn9cxBjofqy4dcfr7LLStHyGvpXPYnTySqN/+Y08rGmqyvGW/ve0uCLeWOXF1mSM1vA8jTstzTRUzAhbLf/695TB8mwDLSj4XMP6kvgS9aJQv85HJXlVSzPeMwuxXoCs47mv9idPSucYzIrRZPmvBfKd9/4YNXyBeSEbJXokim/ooidxwuhGBx4qhw2hmeXh1HYi2qWAHApMFDZRZDWUeTkpxjgrysHezd35nx+Du95Z5SzMDnUwEKVs/TEldX0ayQoLBFU8K3AOneZYjeBfG6BQnxMLGqapCr8LZuNrn9P2D0WSCm/14gRBMNQnMHur92OoJsPZ4iahSC6K0Pc4D2IH3qEXxJbLAuGD2aGFRRZsd2BJ7KnN64VeuAQo84nNZVQH2o4FUEUXGpZf5+nWjoj1a2Ye3dji22zg//sCnIW6dc0LPu8RH524Vc6v54pbAtDnSOV2OmZm4GmWOByVmGUNhSvE8DomfYGm/k6beBzr5NNekvzXGEfkxE5zi8DfTC26CXX+qLfoUxqQuJlqkFDy3gmXdnAqjsuMWNl4aKr/XAd6urNbN9TIfEoKjmarANCG1hrR0rVgeD3NxIBZ6CBz0YLXYili8RBZpGbWVDP7LpWwNSXwJKO7lmSE7a1j+HEmQlzD+ou4xemArXs35oCRyYBeonAURqF/kgxhGU0AowmHTmgoH+PJ72bzxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01WNetSWfz4PJwzYLmcZpzns",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "table": "order_items"
+   },
+   "name": "describe_table",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 725
+  },
+  "cache_creation_input_tokens": 725,
+  "cache_read_input_tokens": 2215,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 75,
+  "output_tokens_details": {
+   "thinking_tokens": 24
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

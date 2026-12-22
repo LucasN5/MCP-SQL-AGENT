@@ -1,0 +1,40 @@
+{
+ "id": "msg_011CiHGP6sfs2hxPUdNWE4pV",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSxggKEAgkGAI4AUIIdGhpbmtpbmcSDI0tg/lVAJcSndrgVBoMFcpKQusCSQi3cLpOIjDp5VwXbFHpSUFrlr6/P6Ba+S6gCzgoys5SdJkPrtCaB9PXGP0wnh8Lpb6U9FPMG8Iq4wer1holeAIs4qpufsshK8YT1hFwrO7KegdZ+r9IJpZj0Teq+rp3cDhGrc5P36Lxt5sdebdAY9CrHYL/RCj0nVu1xMUk0nOic2pKj2Hbxssb8XwvQ8kQMPfoKSrfyTL2i+xrgqxxr4US2UYzBI0CmIZCU37IrsrX41+tKEnV2RGfd4iuJ+HVlwbwbg1c0BiG3TWopwzqhOtB5tl/s7wdItO/1meyvdM9+w4vVlw3A7jfr48QFlDITX33DUrupRT/KcAbkUUhaAL9JGt68ho0pOV+v4xozvo4f+Z17j1AyRins7dnMKfd5/cYvfVpjDYLn56T7JyHop7ft20ddNFeIcG7RpudwFc2eBuQwn5DfLMJrQDjSPrOnXXU1HN2a4cskoDpF6m5eEiTWqIj8fLDwXDstRBCdQT0Wr/ekHpEyyw4bg4t8O9RJBgbXDTnYZHLlmZjx6ZCSiXMUD88LBm7FF3bHj0teMyJiVhNi0KmW3GBYk9oGpCNXtOKkvBimZfoNmGnLdgLaTMxXBankjS/1+6m5w8ZRH/x9KfAx1m1Jw/CJ2iwtVL5mgKFh4Ud6TuFdg1pHatmNPHcsTpCkVqrJy3fGS3d8mONSJd6kAGI+cTwFVZ4k3ONIxzB71TK8WQDz0qX4QsM6keHxEvrf1BZckjYh3Hl4tSenGDwV2Wk2HCBaFvPxjvaMCqj/ZxkXg4G9botdSSHE1W9/jkQakvWVRA1Hv9eNGog9SYsvmlg2SDboV0QTFlU9+iT7yH7uU03pdsyEfcCFqmOSjRS/biwxXQdOUggYjAR3MaR7+XbtWY3Li0WceQX7jLH30a4YN3aN3AaOJ1sFUarwBbP43ZizSS+5jZtNRxbLQ5Z/u4Q959TGnmUOnddJGwytSvxiRN10hR38IoMTooRHRe9DZls9k7RM1EgKOl+FkHGpo8fGELjKDj4z78uSiS5DNcL2e5huZTMzI2j9t0cwAF9BLEeR+R9GCCfYluYb8J3hDLsAkYCryaTYub31gNUFMnLIcQn+hBdTbKON/T9GZ4GhVQ2IZqFBz5JG3OVEWs1D5jMqq6kVVu4cXNbmSUHIdrimaQnWIUxXscHs0n4khZrNnmvSxTYt8E+RaSWVX9I4Yr8cze7fmMcyLxt363ucf4rCC2FQnkpUzDXQiG7QVNxDE0Iu9M73eU0fYjTd7IR94QJhKiqxRz6sHp/f02tTWI5g56j+unDihKeduuTV1HV5pqIG5LBHA/NAIOXxLwXeignOl4IQLXcysh5TKEs3cy6eI/cwLgBkHmy/5vnfI6lQG64GsVL8v8Jc8avuKSra1e3C0F2Nw6aVxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "citations": null,
+   "text": "{\"answer\":\"A receita de 2025 foi de aproximadamente 35.010,26 contra 23.006,00 em 2024, pela data de criação do item (created_at) e excluindo itens cancelados ou devolvidos. O crescimento é de cerca de 0,52 (52%).\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"ano\",\"y\":\"receita\",\"title\":\"Receita por ano (2024 vs 2025), pela data de criação do item\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 330
+  },
+  "cache_creation_input_tokens": 330,
+  "cache_read_input_tokens": 3681,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 352,
+  "output_tokens_details": {
+   "thinking_tokens": 197
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiHGKKtPcoyP1PgySWzZ5",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSlAcKEAgkGAI4AUIIdGhpbmtpbmcSDC5HXR1IERuIrll1lBoMTy17tDOOlvbTEt9mIjDefJL/vWCa/M7MCOEldbFErp9VeC6vuLG7/R2fmBee7Tn1tAk3EJo/o7s80gB2hdEqsQb2e8VIV2soubDXvz79/47ZFqA15pfrpITZ+6xhxkt3QbR8vEDzO47PVJVj5CuPsmdA6yKhpr/IVmMQIyyVPkHltBo7+nR5LhSDBg4DQPPJmw10+0bH2UKeASQGj9+YpkqOImfd+1PqtDcvBwuAHCNArZURDga52eziwYr6ll/Kzs6jbY7zxar/PtMSSYqdjuy91zo8HqFsY/StmD0w9IWdkI18k+Sen2HUjkKCpzwwjSoozOdL+V+WD2L2BIUW5tn7IIYm6eY0JAbWfVirNJTjXRTJxLAuWelLEEkw6N/rMHg5+WPFe+vfK5t0NHdi7P59Grqk6fLKrFCeLQKusRBb7NOZq7sH2UydzlkalAiPhp6JYNXZeg7Fm4fYzBv0V+tC/wxHLHfo2kjkaeCg0mqYMXTyQfqZ8M+GYoSTp6KcpexpXJXuYDg8Xb0V11AwxaripQ18/EYjWACR1y56YwzJjwePPsnoNM7YdgzTPpDykAl3gDBNZVvcOIEqh0OG6G+Bqg7lhQXeKCZxbQhPqYFML1q7qmWM8gN7fW7q4pMNmbfxUwkSn4zsm5WRZ6rDh/MBaAZO8OQOTgsH1JiXHboRjIC/sS1FpCpEfDqc9TW23ixsBdoDqyaadggH8I2lS0LunsU70XfpoWSjAMwp8jgKVdm1g54avWUxTl0k2bBCNyJYt/9l3xtMEF23Rq6Ce7d/N6CS6bZw9gQizoHOl8g346b4KrQx2XJrGcVuJD9KbHC7e0hHJJBDuV/+fANboyNQCoOrYU2Ng0p7IKcykHSjpBRPRrf4accEU6rM7qccjvi8pu16g9JJ04pxCWrQAnrCr5yXR/NQxTuGFOdM6i3kQW+YW2nqPY/fXp87UtJjVs1BFW+y7unN05H5BbuAv+gtgENmJRBNEShQYuR39mHCzYdWiTousiDrKy7BUcAsjt8O0KwPyMnQsD5k3kFMPX29bETNWN3obnh95dw7y1V+4ttChu5upf/X/0ZOSN7v37ua8UnSpCve94wkhu7dM6anXsyTtj56ZRPNOrYZtO1an6nliF8DEjT1fi4M7W4Nl3dcMUsAiihogaelkw+RLSxdGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01CTsdEda8WsWa7JkWNcZ9Yj",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT DATE_TRUNC(DATE(created_at), MONTH) AS mes, SUM(sale_price) AS receita FROM order_items WHERE status NOT IN ('Cancelled', 'Returned') AND EXTRACT(YEAR FROM created_at) = 2026 GROUP BY mes ORDER BY mes",
+    "tables_used": [
+     "order_items"
+    ],
+    "reasoning": "Receita conforme o glossário (exclui Cancelled e Returned), agrupada por mês de created_at em 2026, com o mês como primeiro dia."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 774
+  },
+  "cache_creation_input_tokens": 774,
+  "cache_read_input_tokens": 2895,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 345,
+  "output_tokens_details": {
+   "thinking_tokens": 77
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

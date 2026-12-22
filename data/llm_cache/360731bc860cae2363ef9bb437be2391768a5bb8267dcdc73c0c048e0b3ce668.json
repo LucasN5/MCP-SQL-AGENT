@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiHGKU6W9pUzq1LLsrXwS",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"Receita mensal de 2026 (itens criados no mês, excluindo itens cancelados ou devolvidos, conforme o glossário): jan/2026 R$ 2.117,20; fev R$ 2.438,74; mar R$ 2.394,86; abr R$ 4.330,11; mai R$ 4.780,03; jun R$ 5.386,81; jul R$ 4.501,87; ago R$ 6.753,68; set R$ 5.714,55; out R$ 7.421,25; nov R$ 7.589,69; dez R$ 11.849,31. A receita cresce ao longo do ano, com o maior valor em dezembro e o menor em janeiro.\",\"chart_spec\":{\"type\":\"line\",\"x\":\"mes\",\"y\":\"receita\",\"title\":\"Receita mensal em 2026 (pela data de criação do item)\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 586
+  },
+  "cache_creation_input_tokens": 586,
+  "cache_read_input_tokens": 3669,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 288,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

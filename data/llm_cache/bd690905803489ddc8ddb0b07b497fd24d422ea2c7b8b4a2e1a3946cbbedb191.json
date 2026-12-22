@@ -1,0 +1,47 @@
+{
+ "id": "msg_011CiHGNrm7BhkrZHPWzUZRm",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSlQYKEAgkGAI4AUIIdGhpbmtpbmcSDNAtRhHeunV/rI00dxoM6XX2mKkMV1PO0b1DIjBSi2OleC6VFcge1VndohUMW7xO5R727npgL3/VeouVeR16g8e+7wuzBu7VuUiqjQsqsgVxpMgWUbpUraHCWMU4v970yJUHPoNA/iPhfiKbe+6eRY4c3sQ4bH/jDCnEAjDGEbkZhFxfFqDJJNeWvBQtRQ+o+zO/yiMXn02ADr99OwemHgtf+BJ3hdr/+sKrWjl2y4kJPw4TziQpX1y2yxhGrXbst25ttmswkdxd6jxnUmVbOahERGSnq0+q9q+yfp3EQWa9bHehns10OxdrOQpk0qhcijsMP0RKWn6fyBQYfyCUplBjevHjGe/Rr4gEzGTkdWeuj6RdZKi1Bs4SldvrjAGeSo0JTYNQa/jE/WWZ6D12hb6v7EOUGlr8YmfB6HwvRkuXgXI/R8CoNpkOneG+bKEWASPy2WS0QZ/iQ5G2uWmf/YMU1zhdZLnoJXYE3tF+2ddj5Vakf0LdbIiG6e7uWtrfIjDvMY+Oizvyp0EDDLr6TpjDuSrfAXHsDQGx+p4InXFytohTACZNfCm0iSKjwQ7nSwVbjIrauWewP2VWHdh5zPdSeY1IXG49tOFHkUnQFlw38LgzlT7E/Cdwnrg4i8uWVP/PSPQMYOaKd+PU87uS1LxKMc6SdEUb43SHjjyVeptn41IHpH3lBlk+S7lyMLNye0e8Re6NMz4iCFhWJ3oIGZDJHbPsebOEFdRmv1ABc/hRaRqlVFcuJcmG5Im74CnuBSVkWLqCyrm9Ks6gW5Ulu8p+KNfeUSGEO/kh8W24hWH8o9P7wpt6wxVxCXSRTYiLhnnil2aN9gx3CU7jPKqg5wgrQbuKReWIzlxc34eo2cxNDI6+8mFLOhOh8/E9/Y9pnVjwVmw7hf16P//vkN7K9GY8A8IuAqAEn9kkXsewTAkVF97s3q64o7ckqTg+eYnimW7F9WkJ23o0leBSQJb05YKihOwlBxz+6vzGbn88QjpX9XuNoqZO5JKVwS9s39ZAIeIYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01V1nKzxNpV9qcpbTageuDfB",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "table": "order_items"
+   },
+   "name": "describe_table",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 735
+  },
+  "cache_creation_input_tokens": 735,
+  "cache_read_input_tokens": 2166,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 78,
+  "output_tokens_details": {
+   "thinking_tokens": 27
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

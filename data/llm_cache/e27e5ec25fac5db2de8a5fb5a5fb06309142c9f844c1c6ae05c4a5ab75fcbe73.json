@@ -1,0 +1,45 @@
+{
+ "id": "msg_011CiHMZsyRC7CiX7zjr55Qs",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSsAYKEAgkGAI4AUIIdGhpbmtpbmcSDEtdC96uk3qGiuectBoMP/MlhlWL+G1sTrUtIjAGD3dAMsIh81t1rdLy9WbkMfUYDwQcU0eq6lXsD+EeCByKqe01vWzfX06aQTMrNGYqzQU5erlOqzNATQEqMBC2EWXfCXRZ+/gd6p1zDoSF68irZ1ToHIwvFzTRCRFaZYmNBtQWSM0h0B12LMBVw5D0kT+RwMQRO24Ze8/hU6mbdOy7awO0yukrGeVXCM8R1GLcj89s4IqB7VzwhxomXntcsqLD1/Ju9BwrKLPwS8cwrIcuWFBNTPs+QnN3HKeCNDms8vF8lDkYwbN1/dWNkAfBo4XNXV6d39m2OuldHNUM+j4pdl0619jdEAm6leKLVUoYzDz4c7Vm4KhA9PLLYKevnPie+WurSWsGoKTopTfz8WJ7TcWcOGM6KKxdoKbEWZdoR2CMx7cj6U/s21BTsViEqSh9gaVvMKrxriZ3b7QLkdmBkXmT3bEdiIEcJUWsswsgU2tHSd8KhLoMvISMZjsPBLEuFmQj1xKF5HeE+KVKU5Fo+VASUUHal2Gi7RqIjwxlDyzPNDQHhf6pHVNxIg/o5zDulfhKzT9w81hb2myviijfMdkDcJP6s0fw2GRVZPcGqHJ5te7LTIK0HBziLy6kJVSs2++nrsXD3pRnp7DFrHHmVe5VKZmxuJALww6kAtgl/EXSlUYdz181tP31+/q5zAwuSs+Y2wjAAtr76EtLPiOlDzPYtkpf4ORnfGzW0ee87x8Eu+g/OlGRezEm89HUh0Ml+1/ZvLJ36eMdopPJg15qxxeGvXt6+xdLOYJ/AH/Vj0GPWJvEhzOyrj9tOkkhPrCvigkl9yEjP/QrU2JhvQKUBuXpZVCzSONBVI+ne/dXU40iQJ2lEeoT1glnI3zDjAED0jRvdYI6VIwTDiBynSIlmmNwbuHs9IVT8zCqof4kFzulqZZai/cFJnfSmr/eabGQubo6zO6hCbfC3ShTWR0rcJCe4/OCttQb1E8sGSuGG5no9p6sqkCedq8JXAMwAn68XQVdZGLFSGyzkB/pFb3rEesVv/cSlJxiiMEkDisYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_011AdVBYPsezrjquET4d8GgY",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 2187
+  },
+  "cache_creation_input_tokens": 2187,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 83,
+  "output_tokens_details": {
+   "thinking_tokens": 55
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}
