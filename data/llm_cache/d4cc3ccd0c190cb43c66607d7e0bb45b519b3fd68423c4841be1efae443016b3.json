@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiH8ssPgbMqs1p3G1ejwZ",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"A taxa de conversão do site por fonte de tráfego (fração de sessões com ao menos um evento 'purchase') ficou assim: Organic 0,2927 (673 sessões); YouTube 0,2784 (1.293 sessões); Email 0,2745 (6.146 sessões); Facebook 0,2674 (1.376 sessões); Adwords 0,2562 (4.103 sessões). As taxas são próximas entre as fontes, com Organic no topo e Adwords na base. A fonte de cada sessão foi tomada a partir dos eventos registrados na tabela events.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"traffic_source\",\"y\":\"conversion_rate\",\"title\":\"Taxa de conversão por fonte de tráfego\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 507
+  },
+  "cache_creation_input_tokens": 507,
+  "cache_read_input_tokens": 3652,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 263,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

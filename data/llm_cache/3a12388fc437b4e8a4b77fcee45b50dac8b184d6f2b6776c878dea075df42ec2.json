@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiGz3yDeuCoqzf1uYuiat",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSigcKEAgkGAI4AUIIdGhpbmtpbmcSDNAE0Si1uLAfQPaAlRoMzdscpABV7BW16s8PIjCfzsmkCtaBxSlgM9bDrSFJuZi3kz0SUEZdvA+yqFcJyCLAvsPxKRCNLIpqhv4Wu6gqpwaLwyO2pytLpmwiJGi7dMc+4o50oH/JcOYx7Y7uCrOlwFW9ghJPJ+i1pUNd8OIdOU94W9BV28G2cU2bMa3lNnMRaetM/4WNABs4K1iK0QCAznAhQMAL7VGuXLoG5Ia9i/60BJw0BPh+6UtfzlIDXow3FgaVjfjwpmGD2MsNDRL9d1RfEU63HjVx/SEpSyOxhjLi+2RSrtfMOWQsoprdyytlqcGETpP9V2EQd7mQPZe8spH+crmWf2eLi73OeOf6aaz3n5NrJ5kQbQG+7Rx4XUElR5A99tc7iekM2Xma7cNzLE00bS6SneDHfH6TCMIt2fFYObXMpsrjtRDRCrbpTALuAANW8ZMJDUPUKGgwxKTLy26ZhbvVywX0jety73ZKb3DkrIYTUeY+/3USjZiJT+XG7cPyRSwTVZPiU2UCCzXZEVSzZIz7haei7NXB+OyoVpWPdf/rt+8OP6UlOe7jyPNdqXNl3vNCTNOx4Vh730gPIa+frwGUSM4HxfbK8Tao7inO6k0MRa/HgHS/4DsHIrvgS6TYKBxFTgieXcU5Q7ZG8PSziW0uEOWntPIxgKV+VoPXfR42it06vFEqx3fQG+LAwT7lzGaekTW7ZKiVZm93KfQc3eYThmKsweib6s7MRnwwAPFjxtSio56ZraK9POdJiicOUS4jI4SDmRZO8D/q1TkcEp5vS7BWyWGG4aonmLAdeCF4R6COi6lPUx90r2vGwulq3B/TX/CuGbAbyptvKlSEEkdQuebIACW1dFYRPdzee5UYWqCnTPlA/cREXLzeZdn9c6tK0uknWHOL6LUlygM+MbildmUpDDJM+bDgwOtsgbIn7fG8NmEj5X06yjD6fzEhoDt/lxr64xyHcWfYFYBMzsbzJ0XPfMOa7/CDfJhWIAibzhLimNJl3iCIseyhusXsRAa21ffObr7IzvIJ36UIEZPIfEBfOIjRt+C8UUAiVS7QcYqTqibbbPQBW7lpkWb7l1a4bRssUnSh/rZZu37q0dCfIUzhi6V8JDAJrL6dduGQWVpTrD8mnH2rGFWOs+XlApxdl9tlw/sX1ADsRDGP11S5OzMYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Umm2AZkwZFjkgVvTvxpMc6",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT country, COUNT(*) AS clientes FROM users WHERE LOWER(country) LIKE '%bra%' GROUP BY country",
+    "tables_used": [
+     "users"
+    ],
+    "reasoning": "Count customers whose country is Brazil, checking for spelling variants such as Brasil and Brazil."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 852
+  },
+  "cache_creation_input_tokens": 852,
+  "cache_read_input_tokens": 2493,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 251,
+  "output_tokens_details": {
+   "thinking_tokens": 70
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

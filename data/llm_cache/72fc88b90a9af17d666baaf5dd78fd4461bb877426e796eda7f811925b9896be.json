@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiH8xiAwaYCYXCaUGfBei",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\": \"Considerando a receita como a soma de sale_price dos itens sem status Cancelled ou Returned (receita total de about 158.979), o departamento Men responde por cerca de 0,521 da receita e o departamento Women por cerca de 0,479. As frações somam 1.\", \"chart_spec\": {\"type\": \"bar\", \"x\": \"department\", \"y\": \"fracao\", \"title\": \"Fração da receita total por departamento\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 454
+  },
+  "cache_creation_input_tokens": 454,
+  "cache_read_input_tokens": 2772,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 146,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

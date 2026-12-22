@@ -1,0 +1,57 @@
+{
+ "id": "msg_011CiH8tPkoJZXuzHNa6kG32",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSlAYKEAgkGAI4AUIIdGhpbmtpbmcSDHYPcf58/YPwGxcVyRoMTJBVqzLS7ddKJX3RIjCMzsmiEGdxEhrjVq/u3BdWi2UgaShNsWcfpp7P3KCWOBRja2TCPUqnC+9HaMdR9LIqsQVlNwl4yiODKrOd+4z9SUG4XAPnivcb7ay3z3OSMsnKyj8OCV0tHrBFy8wmABHXDZGjR9WbsqiZoLI4V+LtYyRZTEmW/XqBDNPKh57fH/4COGp82Jg4HJzR4WKV2N77fKOCYIX6gbtGYy8ZiXQ8nlOWiEXOc3ys0n50kuqT8d7zGbfRsVvbO6Gd6V8Mqf6+iTarYd0XQGP4ADmE4EJ/70w2AvfNzLkmqtb69ofHyQGYgzcOti+fRIcmssv5pRo83B1zkod3+ck9kKLm7vUQ8YQoNk5OQnkMR0nxqLEMtyLu37Mz842kbOKO4cruONdmEofFj1GD/RRzuZ2GpC4VvXgrxcJTqhW51b6a5d+Q5fzfRHW3vt0ej/X4abOwnrtXy8K5gNNWvGCGfW644nvR9TobkIV7PfVvQa43ZmM4IRqtgEQ8+7KM9emM1ipmKC823Dv9Vs5rYh3ZEyR7gonmSxUscy63du4gsdsnCwTpy+t40lZ05g0XYNIgEISfrVr86FaZAdQQFWmPH1WJIO4YhoFAC0QTM1qfFrdBc1ZdFk6KehpltRkf+q+Hdj6NDcNSYiyWcis4Er9LVGNhE8npKVPXZZXfWafYO3iM2dWZTP1drUsVmcPFD2w0CeB0LEVNP2aj8nGkuJhXOCHYe1YtoflwWNRt1pH3fnKYOZJut7GsYrTcWDMJ7alD9Hqxn+fWCa/laoS4KNOQikqwDBdt8aj4/ZvK0CiAqSFePL95dQJXSo+VfQSyphPwLHr3eyVirtMPcuZBmC0W9wSsMSldZY/EYdZbKODQR9xlLAs6qcLRtB0JEnMFcNc0+2F7crjp6txYeFtr86UnZdhhJ+zzd8QyIuXgJNXutoXtOWPFf3TX/puGM9+Evfs270sI56zzEh31akvDnTRoYMsNlPtT7YAqoxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_011EWBeKoRjK6GUJbiS4h51Y",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_018nJCrYux2CzAvGR6w1fnWS",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "term": "receita"
+   },
+   "name": "get_business_glossary",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 108
+  },
+  "cache_creation_input_tokens": 108,
+  "cache_read_input_tokens": 1948,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 125,
+  "output_tokens_details": {
+   "thinking_tokens": 48
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

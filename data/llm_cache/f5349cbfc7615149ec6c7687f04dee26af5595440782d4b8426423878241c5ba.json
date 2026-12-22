@@ -1,0 +1,52 @@
+{
+ "id": "msg_011CiH8wVBoyGsNDpR8CwL1d",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSwgcKEAgkGAI4AUIIdGhpbmtpbmcSDG9gX0uL2euoApTEmRoMLUxIF8AXzXKCOog2IjCHw3dsHfXMWaSwlymeWqYiIAkjP+2Iq0maIlGqOn3vcouLzV8utlK9cicDVNzKApkq3wYhPYzVrGRy+6emkpDxZgFGZZ8dGDHeZQQo2E4PPuHT5D9JUpKdjdUmiwGjHHuYc5FsFhYeIFBM8tIhMmmIn6cwmK8DayEeKGGrYpYwNlnYlO99q0pQzLh1PUtvhaMoYCTMQuLRdB+Iwizuq2t2tkk5MJcs+qtYVxbKD2EADNIIjwgpLL3iPCCtRAm8ucRyGyXhGMWZBnyI3J/fd2fOZJDb6gwOrH0ncqUYPaYLGN1effKuC6H34r42re9X1nL56KqOntYOqjAcLAbaWXXafO58YX73YZTd2lG7KQw+gG+YXOpkjpwszMeqf9x6hKdxuCcz+pVGVdGvx4e2wmtohpodL7mGOm3hcB+rPcClXbsMG+i+NoYuoCG50on4xL8wceBbKM0K2s2Q4+cHC/adJhMWHn0wpxip/NOkVmdRn4Vu/jCma2Uc1qAxIFAyUf0EqYf60ABzNtYRBFQPHYmVZPpMJydCjMmhe2Tr1IHgP5E98qGCIHKjkm+ZXzcby0N8CJ5F3LWfwLlFCeBDnyFXJZzltGI/+fySjE0lRQnvE6XRx1xyXEf34HkbX+Uo7qoSKG+XlIByMUwCrqn/L9upcmqjtIpJe3fmnlpYMC5zBvZGyrk4zwGPDL+qYhDEJFXit3SJcPRl20XhANCZL8H2tOp4eCjwkaTVxni4CEkH0NeO/q2K10U2jZbiLn2nALTjPF1IVLEDc3VF+F/0qdVCmvcDpNevvSde/YEPSm+kU4CynMNWikwybXuunDu/EnqvTKE9OTCHtKD8nAVhyN1xILeGdyZy5qgXccg22y1ioM3Nty4r/UuPwxFr53j4y16ZbQw6CUwEiyEAn69quQ/UWMCmVOqHwIGqxeJuyW1AcDflfBkzESYQtyhWrQqAaxlGomJ7c87ALcbXPrNXbudCbBU2ZV3WTTPYi8LzAs645k74kv8MCwMNRDK5TvEASa4y6KltkoiLbp5RSUfnfuOC/lfGiycK2Gd486qGJwbTk24gUQjuKANeNgIpLUvKzslvJdBW7l0JB5YahPhRDRiu1bf6gBXIdZYJvNvqRzBUz2CHfd0+bPLBLvo8YkDUpucgkf5/n/yE9hQZmAlYLzqQUpkQlkwRecwJAWDk/AyCeaNagLwTsCXcqEHVAlwXvvl3wRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_018wT7FQtLKDKX8r1zTjwhbF",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT u.traffic_source, SAFE_DIVIDE(SUM(oi.sale_price), COUNT(DISTINCT oi.order_id)) AS ticket_medio, COUNT(DISTINCT oi.order_id) AS pedidos FROM order_items oi JOIN users u ON oi.user_id = u.id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY u.traffic_source ORDER BY ticket_medio DESC",
+    "tables_used": [
+     "order_items",
+     "users"
+    ],
+    "reasoning": "Applies the glossary definition of ticket médio (receita / pedidos distintos, excluindo cancelados e devolvidos) segmented by the customer's traffic source from users."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 728
+  },
+  "cache_creation_input_tokens": 728,
+  "cache_read_input_tokens": 2048,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 424,
+  "output_tokens_details": {
+   "thinking_tokens": 95
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

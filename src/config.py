@@ -109,6 +109,10 @@ class Settings(BaseSettings):
     # Business glossary served by the get_business_glossary tool.
     glossary_path: Path = Path("glossary/glossary.yaml")
 
+    # Evals (evals/run.py)
+    eval_golden_path: Path = Path("evals/golden.jsonl")
+    eval_results_dir: Path = Path("evals/results")
+
     # Tracing (OpenTelemetry): services continue the caller's trace from the W3C
     # `traceparent` header (HTTP) or `_meta.traceparent` (MCP stdio). Spans are exported over
     # OTLP/HTTP only when an endpoint is set (e.g. Langfuse); unset, nothing leaves.

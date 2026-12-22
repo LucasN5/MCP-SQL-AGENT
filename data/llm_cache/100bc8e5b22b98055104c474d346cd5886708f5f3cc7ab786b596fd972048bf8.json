@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiH8xGCVdWiJbD5HZaP4y",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQSvwYKEAgkGAI4AUIIdGhpbmtpbmcSDP+R9JOdjzkGnno9cRoM7w0NeJQfuP4DtnzWIjCuiWrfCPv0GWkae1CxmOs2z0iPi579KOopgbQq8DhZPFq8uSfR40BF54OP6Ai7W7Mq3AUkzmJfSoe8DH2BvgXgJhkPWIoH1m8KPulhKLzx3geEnNYPvEhUg42RZpJOgrAITn/P656RSzw0ExaoIyPeQoAD7awy/zJU3wIbchBWhtUdDOjDhjRBo0zUmLi8Vjh/0A7J2wk2PdZu0v2Y1CxLDgWlnkK2lKum4mwCoEqVekhqmbFW8XpSbn7d/r7sEJUl1ykz6Nq7naWC5wV4LQ50+tETg4ir2IE5Q0Bis0tohWnt4YQFZAY1NJ5I6mmfs2p3aqxxDm0zpI8DYhzWHTCT4d9TELkUizXuCaCJRcJU8eRog9OTp8aWEa4IW1Ce2ii0AiK5OTpqWDTwXzb0Oi5aNzfmjxl1onh9Hk12+WH3WTrvVu9x6FYJgnXOnOC09t0zrfvPa/0fbQfTZBIpJjUA1YGsVkDDOFp/4MCALzj4zJPgdBY8yuwdmL6AhsAxrjsewwA5yxgv2f5QUgNdY/Qxl8wsauCPMxda+iArSkLnmFAW1E+fi+r/Nrop0dIGDhmi3yO/BdT6IZqnoTKxxUVtgfcZqBDyDVC6W/g0PMXoJ41VH1P16awnuBy7oFiRClIWJJRHVLlv7DZJwgP0ri4UPpryv7qfp1oijJTYDejTHyZVC3L2gkn0u1vMqazAbVrwBGDtRMT+wfpLZjduVCg6V9KDettxRASo4g6pIlPgdhX4JYBAd5B2CmRTPIGsbXy0BwCQ+wnVA2bBgVzFHtOhAaYTFdqZKYgC20NEEOSa65XJQyvSNNNaIkuPmOB6Awb/sh5oXmics16mVjT2PANU2KBFhlIgseXFbk/XMt7uLfy+To31JUb1EJ7b0PqGkjMQdCV2LUF0H+/8kYvdaN8P9NbcCoDxKvwV1G7hUNk1AuO3RqNtg2UX9I8VxSsSBYzzOJf7zCG+LPX/J/rfPrxzza6q8xwwC6M5xi9APxmdvjd4uIXZI97VjiwI0XF89lfMA98C7KO4vurYOJFNNGAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01MvBNC2HCSDSUSxba4VPoDR",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT COUNT(*) AS clientes_com_mais_de_um_pedido FROM (SELECT user_id FROM orders WHERE status != 'Cancelled' GROUP BY user_id HAVING COUNT(DISTINCT order_id) > 1)",
+    "tables_used": [
+     "orders"
+    ],
+    "reasoning": "Conta usuários com mais de um pedido distinto, considerando apenas pedidos com status diferente de Cancelled."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 813
+  },
+  "cache_creation_input_tokens": 813,
+  "cache_read_input_tokens": 2052,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 264,
+  "output_tokens_details": {
+   "thinking_tokens": 34
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

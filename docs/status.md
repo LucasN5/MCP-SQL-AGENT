@@ -1,21 +1,61 @@
-# Status do projeto: Fase 2 concluída
+# Status do projeto: Fase 3, baseline medido
 
-Atualizado em 18/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
+Atualizado em 22/12/2026. Este arquivo existe porque o rebuild do codespace apaga a memória
 do Claude Code (`~/.claude`): ele é o ponto de retomada. Branch principal: `main`.
 
 ## Onde estamos
 
-Fases 0, 1 e 2 concluídas. Próxima: Fase 3 (golden dataset de ~30 perguntas com SQL de
-referência + `evals/run.py` → baseline). Antes da primeira suíte completa: medir o custo
-médio numa amostra de 5 e mostrar ao usuário quantas execuções cabem no orçamento.
+Fases 0, 1 e 2 concluídas. Fase 3: golden dataset, `evals/run.py` e baseline no DuckDB
+prontos. Próximo passo: decidir com o usuário se as colunas a mais são corrigidas no prompt.
 
-- Gasto na API Anthropic: **US$ 0,0013 de US$ 1,50** (smoke test da Fase 2, 7 chamadas).
+- Gasto na API Anthropic: **US$ 0,0197 de US$ 1,50** (smoke test da Fase 2, amostra e
+  baseline da Fase 3).
 - BigQuery: ~513 MB processados em dezembro/2026, de 100 GB. Tudo em
   `data/cost_ledger.jsonl` (commitado, como no Projeto 1).
-- Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests`,
-  `pytest` (266 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
+- Verificação: `ruff check`, `ruff format --check`, `mypy src scripts tests evals`,
+  `pytest` (304 testes, sem rede) e `pytest -m integration` (24 testes contra o BigQuery).
 - **Métricas da Fase 1** (corpus em `tests/src/guardrails/test_sql.py`): bloqueio
   adversarial **49/49 = 1,00**, falso bloqueio **0/20 = 0,00**.
+
+## Fase 3 (22/12/2026): golden dataset, evals e baseline
+
+**Baseline** (30 perguntas, DuckDB, `claude-haiku-5-5`, `effort: low`), em
+`evals/results/20261222T171346Z-duckdb-30q-622758aae397.json`:
+
+| Métrica | Valor |
+|---|---|
+| `execution_accuracy` (estrita) | **0,73** (22/30) |
+| `execution_accuracy_extra_columns` | **1,00** (30/30) |
+| Por tipo (estrita) | ranking 1,00; time_series 1,00; count 0,83; advanced 0,75; glossary 0,71; join 0,00 |
+| Tool calls por pergunta | 3,43 |
+| Latência média (25 perguntas sem cache) | 4,7 s |
+| Custo por pergunta | US$ 0,00061 |
+
+- As 8 falhas estritas têm o valor certo e uma ou mais colunas não pedidas (contagem, total ou
+  o próprio filtro). Nenhuma veio de join, glossário ou filtro de status errado.
+- Fragilidade vista: "do Brasil" virou `LOWER(country) LIKE '%bra%'` em vez de `= 'Brasil'`.
+  Dá o valor certo nestes dados.
+- Uma suíte sem cache custa cerca de US$ 0,0184; cabem 80 no que resta do orçamento.
+- O golden dataset ainda não rodou no BigQuery.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `evals/golden.jsonl` | 30 perguntas (`question`, `reference_sql`, `type`): count, glossary, ranking, time_series, join, advanced |
+| `evals/compare.py` | comparação de resultados por código |
+| `evals/run.py` | `uv run python -m evals.run [--warehouse duckdb\|bigquery] [--sample N] [--no-cache]`; um JSON por execução em `evals/results/` |
+
+Decisões:
+
+- **Execution accuracy** é estrita: mesmas linhas e mesmo número de colunas. Nome e ordem das
+  colunas não contam; a ordem das linhas só conta se a referência tiver `ORDER BY`. Número
+  arredondado pelo agente para 2 casas ou mais é aceito. Resultado certo com colunas a mais
+  entra só em `execution_accuracy_extra_columns`.
+- **Mesmo caminho:** o SQL de referência passa pelo `run_query` do servidor (guardrail,
+  limite de linhas e máscara de PII iguais aos do agente).
+- **Custo por pergunta** inclui as chamadas vindas do cache, pelo preço original; `paid_usd` é
+  o que a execução gastou de fato. A latência só considera perguntas sem cache.
+- **Orçamento, API ou warehouse fora** param a execução e salvam o que já foi respondido
+  (código de saída 1), em vez de contar como resposta errada.
 
 ## Fase 2: agente, API e UI
 

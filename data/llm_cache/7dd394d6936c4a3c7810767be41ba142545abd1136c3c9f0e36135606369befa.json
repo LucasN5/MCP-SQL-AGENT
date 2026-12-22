@@ -1,0 +1,51 @@
+{
+ "id": "msg_011CiH8sjJ21iVjD6N6habbm",
+ "container": null,
+ "content": [
+  {
+   "signature": "CAQShQgKEAgkGAI4AUIIdGhpbmtpbmcSDNReSvLC+UglpC1KtRoMGuFpCXi8Yvg3klE1IjDa0P2dX0zPwDNvT/0/MWZy1v6VQ/abqWcaDiGDpy3+p1GZtKXAdZtAHFbIUTJ20PoqogdCKFHX5MTTNv3POC9dpUNuk9KKXVb2P5TpvwcAC4Q+Q1OycGF5l6IYB/biiJBxRsUC5eTx80kygFAwk8ldOaJTeGcuE2mCfzRdZko/hMUyDHs/A6NhmPKffBg6O0G8koIS22C8QtbZBCaOJQy7fpcnGlPAZCatIxmlgUixbUxMXF6UIC44ASxNmgeHGrEQistdua/JO+VICbT636aOFeBo8V35JouZy0K4p+3ZWpcZU1cissHuXFyce6SeWpVI2nNZfm8FHZZ3Z7XGrajQL3BFJzNvZnzq6+tJE+kqeFo9MmkLSqWjgCo1vZQwHQGKoyaVSF7w/VVUCdMdloN6d7uzIFmbb0UNYVk2wUFddw2jxlGOLo626Z9U5dRdvG8qaE9Oe31ZcTMzkhHJn9plULONWpsJsuawwSx+PQYkwmaWFg5Y6pVKfXtEvxxPQ0GuxESgggyEloPL9PX+K8R4P8DTuqOniGn7vIQqdZ1zaUOCEuUIw4icAD8GmNkGsos31H7pfdXScb3eZfgv442A61cR84UXgK/27lQ+XoNeJmMOVz/eLHnl1iTPD1zl6xL0oFEtVkfRHN9ZHsswRIPuf3IO0DH6oFbaSVE8G8fhas1/x3CqsLLhnAtiJ/LhWXHiZZS2ngNGNIlLW3olm9g/gsCgLa1blPqmdVOZgRKzlisKXgVREZoatGyE48TNCCnN1eqz8Vubevc2+jgHR6xQxNowW5VCZ11FINQRHzmXovV/DZ4jiSX6gvwDMkI+OIQkGCozNwihEiEJJYDWYcy5UksQVq96YnMkfkhIz7ywGXb7a5n3sHzRitI4mJEHZ5jUZSHnalSB09BbswvdqkZSET5yn1ej7VY6dQyrtDlakgyWQraqm7jCxVQHpToXTtJODwGhG42glrsXRSFQWhFxCeIj6tNmyGUB9Dvwf6C2jGX95tddoG87pwcjyvQ3JBSL+JRHju6e0NaXULl443tKwXMvJa69mVzzj3mFdL4g66fevcQjpCSRXJi5hRkNRHeudXNzFSvO9ehEy8jUmA+DbAoQ2yxTuyjykMw8OgLD2ZlSVKGR0qLCkqpCfWq3J7qwwgBblQyjGdv2VGLPHueA9vItyZ2zdzkeImaxD4fHf9SaBXHhG+SbEzsJ9H2xYQEQ3JNanvPL6962Hl36s3biMRdKDqjVXx5J80RUuN9KSoxn71oAyVo6MM6Ju5GYnzpmDDIzW8ruvqcp17nndMdpGOT3SBQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01L1aDzZrdQBmgsrLKbcJ2an",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "sql": "SELECT traffic_source, SAFE_DIVIDE(COUNT(DISTINCT IF(event_type = 'purchase', session_id, NULL)), COUNT(DISTINCT session_id)) AS conversion_rate, COUNT(DISTINCT session_id) AS sessions FROM events GROUP BY traffic_source ORDER BY conversion_rate DESC",
+    "tables_used": [
+     "events"
+    ],
+    "reasoning": "Applies the glossary definition of taxa de conversão (sessions with a purchase event over all sessions) grouped by traffic_source."
+   },
+   "name": "run_query",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 826
+  },
+  "cache_creation_input_tokens": 826,
+  "cache_read_input_tokens": 2826,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 362,
+  "output_tokens_details": {
+   "thinking_tokens": 91
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

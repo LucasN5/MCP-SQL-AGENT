@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiH8yFTcuaBcJaCVNuCWk",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\": \"A receita de 2025 cresceu cerca de 0,5218 (aproximadamente 52,2%) em relação a 2024. Pela data de criação do item (created_at) e excluindo itens cancelados ou devolvidos, a receita foi de US$ 23.006,00 em 2024 e US$ 35.010,26 em 2025 (a moeda não é informada nos dados; tratei os valores como o campo sale_price). A variação é (35.010,26 / 23.006,00) − 1 = 0,5218.\", \"chart_spec\": {\"type\": \"bar\", \"x\": \"ano\", \"y\": \"receita\", \"title\": \"Receita por ano (2024 e 2025), excluindo itens cancelados e devolvidos\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 509
+  },
+  "cache_creation_input_tokens": 509,
+  "cache_read_input_tokens": 3890,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 248,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "msg_011CiH8wnnyEGzD1HXPQzRrM",
+ "container": null,
+ "content": [
+  {
+   "id": "toolu_01V7MdY8rdbHs7wCZgG3bnwk",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {},
+   "name": "list_tables",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01Gfaqd1pRwGUkEgAwFVLk5Z",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "table": "inventory_items"
+   },
+   "name": "describe_table",
+   "type": "tool_use",
+   "toolset_name": null
+  },
+  {
+   "id": "toolu_01NbuC5ENhKZrZ4W75TJGWDN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "table": "distribution_centers"
+   },
+   "name": "describe_table",
+   "type": "tool_use",
+   "toolset_name": null
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 117
+  },
+  "cache_creation_input_tokens": 117,
+  "cache_read_input_tokens": 1948,
+  "inference_geo": "global",
+  "input_tokens": 4,
+  "output_tokens": 126,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

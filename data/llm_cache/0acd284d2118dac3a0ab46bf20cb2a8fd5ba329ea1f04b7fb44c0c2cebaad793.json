@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiH8wE1zwWq7QQAjiJQPB",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"A receita por país do cliente (soma de sale_price, excluindo itens cancelados ou devolvidos, conforme o glossário) fica assim: China lidera com R$ 49.058,63 (617 pedidos), seguida por Estados Unidos com R$ 37.544,06 (431 pedidos) e Brasil com R$ 25.357,73 (284 pedidos). Depois aparecem Espanha (R$ 8.778,58), Coreia do Sul (R$ 7.991,78), França (R$ 7.867,21), Alemanha (R$ 7.597,34), Reino Unido (R$ 5.071,52), Japão (R$ 4.621,37), Austrália (R$ 4.612,58), Bélgica (R$ 464,64) e Polônia (R$ 13,60, 1 pedido). Os três primeiros países concentram a maior parte da receita. Observação: a moeda dos valores não está explícita na base, então mantive o valor como consta em sale_price.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"country\",\"y\":\"receita\",\"title\":\"Receita por país do cliente\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 469
+  },
+  "cache_creation_input_tokens": 469,
+  "cache_read_input_tokens": 4450,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 381,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}

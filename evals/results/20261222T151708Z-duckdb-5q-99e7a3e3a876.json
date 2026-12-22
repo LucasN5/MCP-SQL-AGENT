@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-22T15:17:08+00:00",
+  "run_id": "99e7a3e3a876",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "warehouse": "duckdb",
+  "golden_size": 30,
+  "paid_usd": 0.00314266,
+  "stopped": null,
+  "metrics": {
+    "questions": 5,
+    "execution_accuracy": 0.6,
+    "execution_accuracy_extra_columns": 1.0,
+    "accuracy_by_type": {
+      "count": 0.0,
+      "glossary": 1.0,
+      "time_series": 1.0,
+      "join": 0.0
+    },
+    "avg_tool_calls": 3.4,
+    "avg_latency_s": 6.31,
+    "avg_cost_usd": 0.00062853
+  },
+  "results": [
+    {
+      "question": "Quantos clientes cadastrados são do Brasil?",
+      "type": "count",
+      "match": "extra_columns",
+      "error": null,
+      "sql": "SELECT country, COUNT(*) AS clientes FROM users WHERE LOWER(country) LIKE '%bra%' GROUP BY country",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "latency_s": 8.524,
+      "cost_usd": 0.00076976
+    },
+    {
+      "question": "Qual foi a receita total de 2025, pela data de criação do item?",
+      "type": "glossary",
+      "match": "exact",
+      "error": null,
+      "sql": "SELECT SUM(sale_price) AS receita_2025 FROM order_items WHERE status NOT IN ('Cancelled', 'Returned') AND EXTRACT(YEAR FROM created_at) = 2025",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "latency_s": 7.077,
+      "cost_usd": 0.00057758
+    },
+    {
+      "question": "Qual é a receita de cada categoria de produto?",
+      "type": "glossary",
+      "match": "exact",
+      "error": null,
+      "sql": "SELECT p.category, ROUND(SUM(oi.sale_price), 2) AS receita FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY p.category ORDER BY receita DESC",
+      "tool_calls": 3,
+      "llm_calls": 3,
+      "cache_hits": 0,
+      "latency_s": 5.781,
+      "cost_usd": 0.00063908
+    },
+    {
+      "question": "Considerando todos os status, quantos pedidos foram criados em cada ano? Mostre o ano como número.",
+      "type": "time_series",
+      "match": "exact",
+      "error": null,
+      "sql": "SELECT EXTRACT(YEAR FROM created_at) AS ano, COUNT(*) AS pedidos FROM orders GROUP BY ano ORDER BY ano",
+      "tool_calls": 3,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "latency_s": 5.17,
+      "cost_usd": 0.00052758
+    },
+    {
+      "question": "Qual é a idade média dos clientes que já fizeram ao menos um pedido, de qualquer status? Conte cada cliente uma vez.",
+      "type": "join",
+      "match": "extra_columns",
+      "error": null,
+      "sql": "SELECT COUNT(*) AS clientes, AVG(age) AS idade_media FROM users WHERE id IN (SELECT DISTINCT user_id FROM orders) AND age IS NOT NULL",
+      "tool_calls": 4,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "latency_s": 4.996,
+      "cost_usd": 0.00062866
+    }
+  ]
+}

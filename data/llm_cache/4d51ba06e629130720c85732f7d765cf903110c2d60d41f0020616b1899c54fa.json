@@ -1,0 +1,35 @@
+{
+ "id": "msg_011CiH8x2PHWaP2BTeRVSFif",
+ "container": null,
+ "content": [
+  {
+   "citations": null,
+   "text": "{\"answer\":\"Considerando as unidades de estoque sem data de venda (sold_at nulo), o custo total por centro de distribuição é: Houston TX: 37.216,27; Chicago IL: 36.302,43; Memphis TN: 36.084,46; Mobile AL: 31.217,99; Philadelphia PA: 26.758,67; Port Authority of New York/New Jersey NY/NJ: 25.382,18; Los Angeles CA: 24.668,18; Savannah GA: 20.489,38; New Orleans LA: 19.353,52; Charleston SC: 16.761,83. O total geral fica em torno de 288.447, somando os dez centros. Houston TX tem o maior custo parado em estoque, com 1.187 unidades.\",\"chart_spec\":{\"type\":\"bar\",\"x\":\"centro_distribuicao\",\"y\":\"custo_total\",\"title\":\"Custo total das unidades não vendidas por centro de distribuição\"}}",
+   "type": "text"
+  }
+ ],
+ "diagnostics": null,
+ "model": "claude-haiku-5-5",
+ "role": "assistant",
+ "stop_details": null,
+ "stop_reason": "end_turn",
+ "stop_sequence": null,
+ "type": "message",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 617
+  },
+  "cache_creation_input_tokens": 617,
+  "cache_read_input_tokens": 3828,
+  "inference_geo": "global",
+  "input_tokens": 2,
+  "output_tokens": 321,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ }
+}
